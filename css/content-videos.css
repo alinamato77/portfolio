@@ -1,0 +1,26 @@
+.content-videos-grid { display:grid; grid-template-columns:repeat(var(--cv-columns,3),minmax(0,1fr)); gap:28px; align-items:start; }
+.content-videos-item { min-width:0; margin:0; }
+.content-videos-frame { position:relative; isolation:isolate; }
+.content-videos-media { position:absolute; inset:0; transform:translateY(0); transition:inset .45s var(--ease), transform .45s var(--ease); }
+/* Floating shadow: a flat strip that stays put while the video rises (same language as the site's floating boxes). */
+.content-videos-frame::before { content:''; position:absolute; left:8px; right:8px; bottom:-6px; height:10px; background:var(--shadow-ink); opacity:0; transform:scaleX(.9); transition:opacity .45s var(--ease), transform .45s var(--ease); pointer-events:none; z-index:-1; }
+.content-videos-media video { display:block; width:100%; height:100%; object-fit:contain; background:#fff; }
+.content-videos-media::after { content:''; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 0 .5px #ffffff; }
+/* Playing: about 16px larger (8px each side), lifted 8px, with its shadow strip showing below. */
+.content-videos-item.is-playing .content-videos-media { inset:-8px; transform:translateY(-8px); }
+.content-videos-item.is-playing .content-videos-frame::before { opacity:1; transform:scaleX(1); bottom:-14px; }
+.content-videos-item.is-playing { position:relative; z-index:1; }
+.content-videos-item figcaption { padding-top:20px; }
+.content-videos-item h3 { font-family:var(--sans); font-size:17px; font-weight:600; line-height:1.4; margin:0 0 6px; }
+.content-videos-item figcaption p { font-size:13px; line-height:1.6; color:var(--muted); margin:0; }
+.content-videos-media video:focus-visible { outline:3px solid var(--blue); outline-offset:6px; }
+@media(max-width:700px) { .content-videos-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 18px; } }
+@media(max-width:420px) { .content-videos-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .content-videos-media, .content-videos-frame::before { transition:none; } .content-videos-item.is-playing .content-videos-media { transform:none; } }
+
+/* Identical outer layout for every content-videos instance. */
+[data-component="content-videos"] { padding:0; margin:0; background:transparent; border:0; box-shadow:none; clip-path:none; }
+.ds-section.content-videos-section { padding-top:88px; }
+.ds-section.content-videos-section > .ds-section-head { max-width:760px; margin-bottom:36px; }
+.ds-section.content-videos-section > .ds-section-head .ds-title { font-size:clamp(28px,calc(3.1 * var(--vw,1vw)),42px); line-height:1.2; text-wrap:balance; }
+@media(max-width:900px) { .ds-section.content-videos-section { padding-top:60px; } }

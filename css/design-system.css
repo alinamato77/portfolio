@@ -1,0 +1,352 @@
+/* ============================================================
+   ALINA XIE | DESIGN SYSTEM
+   The layer under every page: type scale, spacing, the 12-column
+   grid and shape tokens. Colours, fonts and components live in
+   css/styleguide.css; load this file after it.
+
+     <link rel="stylesheet" href="css/styleguide.css">
+     <link rel="stylesheet" href="css/design-system.css">
+
+   Reference page: design-system.html
+   ============================================================ */
+
+:root {
+  /* ---------- Type ----------
+     Two voices, matched to the site:
+       Geist Pixel (--display): headings, titles, big numbers. 400 only.
+       Cantarell   (--sans):    reading and interface text. 400 and 700 only
+                                (the site loads no other weights).
+     Each size is one the site already uses, so new pages sit next to
+     old ones without a jump. */
+
+  /* Sizes are fixed per screen tier (see the media queries after this
+     block), never fluid, so text does not shift while a window is dragged.
+     Values below are the large desktop tier. */
+
+  /* Pixel headings */
+  --fs-display: 120px;  /* case study titles (.proj-title) */
+  --fs-h1:      88px;   /* page titles (.page-title, .info-heading) */
+  --fs-h2:      44px;   /* section headings (.ds-title, .clean-block-title) */
+  --fs-h3:      30px;   /* block headings (.ds-row h3, .ds-step h3) */
+  --fs-h4:      22px;   /* card titles (.ds-insight h3, .nav-proj-title) */
+  --fs-h5:      18px;   /* small titles (.persona-name, .ds-clip-title) */
+
+  /* Sans text */
+  --fs-lead:  18px;   /* intro under a title */
+  --fs-read:  15px;   /* case study paragraphs */
+  --fs-body:  13px;   /* interface default, set on body */
+  --fs-small: 12px;   /* captions, meta values */
+  --fs-label: 11px;   /* uppercase labels; the floor for any text people need to read */
+
+  /* Geist Pixel turns to noise below this size. Use Cantarell instead. */
+  --fs-pixel-min: 16px;
+
+  /* Leading tightens as type grows: pixel caps need little room,
+     long paragraphs need more. */
+  --lh-display: 0.92;
+  --lh-h1:      0.98;
+  --lh-h2:      1.12;
+  --lh-h3:      1.2;
+  --lh-h4:      1.25;
+  --lh-h5:      1.3;
+  --lh-lead:    1.65;
+  --lh-read:    1.75;
+  --lh-body:    1.65;
+  --lh-small:   1.55;
+
+  /* Tracking. Pixel type is never tracked: its letters sit on a grid. */
+  --track-label: 0.14em;   /* uppercase labels */
+  --track-tag:   0.06em;   /* tags and chips, where labels sit tight */
+  --track-ui:    0.02em;   /* buttons, nav */
+
+  /* Line length */
+  --measure:        64ch;   /* paragraphs */
+  --measure-narrow: 44ch;   /* captions, card copy */
+  --measure-head:   18ch;   /* wrapping headings */
+
+  /* Vertical rhythm for running text, in em of the current size */
+  --flow:      1em;      /* paragraph to paragraph */
+  --flow-head: 2.25em;   /* space above a heading inside running text */
+
+  /* ---------- Spacing: 8px base, 4px half step ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 140px;
+  --sp-section: 140px;   /* section to section; steps down per tier */
+
+  /* ---------- Grid ----------
+     Fixed columns. The layout snaps between three fixed widths and
+     holds still in between, so cards keep their size and composition
+     while the window is dragged. Only phones (under 768px) fit the
+     screen. Widths leave room for the 168px side nav from 901px. */
+  --grid-cols: 12;
+  --grid-col: 76px;
+  --grid-gutter: 24px;
+  --grid-margin: 48px;   /* minimum space either side */
+  --grid-width: calc(var(--grid-cols) * var(--grid-col) + (var(--grid-cols) - 1) * var(--grid-gutter));   /* 1176px */
+
+  /* ---------- Shape ----------
+     Pixel boxes use the notch + voxel tokens in styleguide.css
+     (--notch-3/4/6/8, --px, --float, --shade, --inset).
+     Real-world objects keep real radii. */
+  --radius-card: 36px;   /* white 4:3 work card */
+  --radius-phone: 34px;  /* phone frames */
+  --radius-pill: 999px;
+}
+
+/* ---------- Tiers ----------
+   L   1440px and up   12 × 76  gutter 24  = 1176
+   M   1200–1439px     12 × 56  gutter 24  =  936
+   S   768–1199px       8 × 64  gutter 20  =  652
+   XS  under 768px      4 columns that fit the phone */
+@media (max-width: 1439px) {
+  :root {
+    --grid-col: 56px;
+    --fs-display: 96px; --fs-h1: 72px; --fs-h2: 40px; --fs-h3: 28px;
+    --sp-section: 120px;
+  }
+}
+@media (max-width: 1199px) {
+  :root {
+    --grid-cols: 8; --grid-col: 64px; --grid-gutter: 20px; --grid-margin: 32px;
+    --fs-display: 72px; --fs-h1: 56px; --fs-h2: 34px; --fs-h3: 26px; --fs-h4: 20px;
+    --fs-h5: 17px; --fs-lead: 17px;
+    --sp-section: 96px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --grid-cols: 4; --grid-gutter: 16px; --grid-margin: 20px;
+    --fs-display: 52px; --fs-h1: 40px; --fs-h2: 28px; --fs-h3: 22px; --fs-h4: 18px;
+    --fs-h5: 16px; --fs-lead: 16px; --fs-read: 14px;
+    --sp-section: 80px;
+  }
+}
+
+/* ---------- Grid ----------
+   12 columns on desktop, 8 on tablet, 4 on phones.
+   .span-N sets the width on desktop, .md-span-N on tablet,
+   .sm-span-N on mobile. .start-N pins the first column.
+   Spans wider than the current grid fall back to full width;
+   on mobile anything from 3 columns up goes full width. */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), var(--grid-col));
+  column-gap: var(--grid-gutter);
+  row-gap: var(--sp-6);
+  width: var(--grid-width);
+  margin-inline: auto;
+  padding-inline: 0;   /* the width is exact; outside padding would squeeze it */
+}
+.grid-12 > * { min-width: 0; }
+/* A grid nested inside a span divides that span's fixed width */
+.grid-12--flush { width: 100%; grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr)); }
+@media (max-width: 767px) {
+  .grid-12 { width: auto; padding-inline: var(--grid-margin); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-12--flush { padding-inline: 0; }
+}
+.span-full { grid-column: 1 / -1; }
+
+.span-1 { grid-column-end: span 1; }
+.span-2 { grid-column-end: span 2; }
+.span-3 { grid-column-end: span 3; }
+.span-4 { grid-column-end: span 4; }
+.span-5 { grid-column-end: span 5; }
+.span-6 { grid-column-end: span 6; }
+.span-7 { grid-column-end: span 7; }
+.span-8 { grid-column-end: span 8; }
+.span-9 { grid-column-end: span 9; }
+.span-10 { grid-column-end: span 10; }
+.span-11 { grid-column-end: span 11; }
+.span-12 { grid-column-end: span 12; }
+.start-1 { grid-column-start: 1; }
+.start-2 { grid-column-start: 2; }
+.start-3 { grid-column-start: 3; }
+.start-4 { grid-column-start: 4; }
+.start-5 { grid-column-start: 5; }
+.start-6 { grid-column-start: 6; }
+.start-7 { grid-column-start: 7; }
+.start-8 { grid-column-start: 8; }
+.start-9 { grid-column-start: 9; }
+.start-10 { grid-column-start: 10; }
+.start-11 { grid-column-start: 11; }
+.start-12 { grid-column-start: 12; }
+
+@media (max-width: 1199px) {
+  /* Offsets reset first, so the full-width rules below can win */
+  :where(.grid-12) > [class*="start-"] { grid-column-start: auto; }
+  .md-start-1 { grid-column-start: 1; }
+  .md-start-2 { grid-column-start: 2; }
+  .md-start-3 { grid-column-start: 3; }
+  .md-start-4 { grid-column-start: 4; }
+  .md-start-5 { grid-column-start: 5; }
+  .md-start-6 { grid-column-start: 6; }
+  .md-start-7 { grid-column-start: 7; }
+  .md-start-8 { grid-column-start: 8; }
+  .span-9, .span-10, .span-11, .span-12 { grid-column: 1 / -1; }
+  .md-span-1 { grid-column-end: span 1; }
+  .md-span-2 { grid-column-end: span 2; }
+  .md-span-3 { grid-column-end: span 3; }
+  .md-span-4 { grid-column-end: span 4; }
+  .md-span-5 { grid-column-end: span 5; }
+  .md-span-6 { grid-column-end: span 6; }
+  .md-span-7 { grid-column-end: span 7; }
+  .md-span-8 { grid-column-end: span 8; }
+}
+@media (max-width: 767px) {
+  :where(.grid-12) > [class*="start-"] { grid-column-start: auto; }
+  .span-3, .span-4, .span-5, .span-6, .span-7, .span-8,
+  .md-span-3, .md-span-4, .md-span-5, .md-span-6, .md-span-7, .md-span-8 { grid-column: 1 / -1; }
+  .sm-span-1 { grid-column: auto / span 1; }
+  .sm-span-2 { grid-column: auto / span 2; }
+  .sm-span-3 { grid-column: auto / span 3; }
+  .sm-span-4 { grid-column: auto / span 4; }
+}
+
+/* ---------- Type classes ----------
+   Use these on new pages instead of one-off font sizes. Headings
+   still follow the site rule of one line each (fit-headings.js);
+   add .t-wrap where a heading should wrap. */
+.t-display, .t-h1, .t-h2, .t-h3, .t-h4, .t-h5 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); }
+.t-h1      { font-size: var(--fs-h1);      line-height: var(--lh-h1); }
+.t-h2      { font-size: var(--fs-h2);      line-height: var(--lh-h2); }
+.t-h3      { font-size: var(--fs-h3);      line-height: var(--lh-h3); }
+.t-h4      { font-size: var(--fs-h4);      line-height: var(--lh-h4); }
+.t-h5      { font-size: var(--fs-h5);      line-height: var(--lh-h5); }
+
+.t-lead, .t-read, .t-body, .t-small, .t-label {
+  font-family: var(--sans);
+  font-weight: 400;
+}
+.t-lead  { font-size: var(--fs-lead);  line-height: var(--lh-lead);  color: var(--muted); max-width: var(--measure); text-wrap: pretty; }
+.t-read  { font-size: var(--fs-read);  line-height: var(--lh-read);  color: var(--muted); max-width: var(--measure); text-wrap: pretty; }
+.t-body  { font-size: var(--fs-body);  line-height: var(--lh-body);  color: var(--muted); }
+.t-small { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--muted); max-width: var(--measure-narrow); }
+.t-label {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);   /* not --muted-2: labels carry meaning, so they need 4.5:1 */
+}
+
+/* Modifiers */
+.t-wrap  { white-space: normal; text-wrap: balance; max-width: var(--measure-head); }
+.t-wrap.t-display, .t-wrap.t-h1 { max-width: none; }
+.t-ink   { color: var(--ink); }
+.t-blue  { color: var(--blue); }
+.t-num   { font-variant-numeric: tabular-nums lining-nums; }   /* stats, tables, dates */
+.t-strong { font-weight: 700; color: var(--ink); }
+
+/* Inline link inside running text */
+.t-link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+.t-link:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
+.t-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* ---------- Prose ----------
+   Wrap case study copy in .t-prose and plain h2/h3/p/ul/blockquote
+   get the system's sizes and rhythm, so a section can be written
+   as simple HTML. */
+.t-prose {
+  font: 400 var(--fs-read)/var(--lh-read) var(--sans);
+  color: var(--muted);
+  max-width: var(--measure);
+}
+.t-prose > * + * { margin-top: var(--flow); }
+.t-prose h2, .t-prose h3, .t-prose h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--ink);
+  white-space: normal;
+  text-wrap: balance;
+}
+.t-prose h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.t-prose h3 { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+.t-prose h4 { font-size: var(--fs-h5); line-height: var(--lh-h5); }
+.t-prose > * + :is(h2, h3, h4) { margin-top: var(--flow-head); }
+.t-prose > :is(h2, h3, h4) + * { margin-top: 0.6em; }
+.t-prose p { text-wrap: pretty; }
+.t-prose strong { font-weight: 700; color: var(--ink); }
+.t-prose a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.t-prose a:hover { color: var(--blue-deep); }
+.t-prose ul, .t-prose ol { padding-left: 1.25em; }
+.t-prose li + li { margin-top: 0.4em; }
+.t-prose ul { list-style: none; }
+.t-prose ul > li { position: relative; }
+.t-prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.25em; top: 0.72em;
+  width: 6px; height: 6px;
+  background: var(--blue);
+}
+.t-prose ol { list-style: decimal-leading-zero; }
+.t-prose ol > li::marker { color: var(--blue); font-family: var(--display); }
+.t-prose blockquote {
+  font: 400 var(--fs-h4)/var(--lh-h4) var(--display);
+  color: var(--ink);
+  max-width: 28ch;
+  padding-left: var(--sp-5);
+  border-left: 4px solid var(--blue);
+}
+.t-prose figcaption, .t-prose small { font-size: var(--fs-small); line-height: var(--lh-small); }
+
+/* Pixel type stays crisp: no synthetic bold or italic on Geist Pixel */
+.t-display, .t-h1, .t-h2, .t-h3, .t-h4, .t-h5, .t-prose :is(h2, h3, h4), .t-prose blockquote {
+  font-synthesis: none;
+}
+
+/* ---------- Page frame ----------
+   Every page's content column is exactly --grid-width, centred in the
+   space beside the side nav. Containers pad themselves out to that
+   column, so their backgrounds can still run edge to edge while the
+   content inside holds one fixed width per tier. Below 768px pages
+   keep their own phone padding. */
+:root {
+  /* A fixed stand-in for 1vw. Fluid sizes written as clamp(a, N * var(--vw), b)
+     keep their proportions but only step between tiers, never mid-drag. */
+  --vw: 14.4px;
+}
+@media (max-width: 1439px) { :root { --vw: 11.5px; } }
+@media (max-width: 1199px) { :root { --vw: 8px; } }
+@media (max-width: 767px)  { :root { --vw: 1vw; } }
+:root { --frame-pad: max(24px, calc((100% - var(--grid-width)) / 2)); }
+@media (min-width: 768px) {
+  /* :is() takes the specificity of its strongest selector (#work), so the
+     frame wins over page stylesheets that load later. */
+  :is(
+    .v2-hero, #work, #playground, #info, #contact,            /* Home */
+    .ds-hero, .ds-meta, .ds-intro, .ds-scope, .ds-problem,    /* FLUX, Hydrated Cat */
+    .ds-section, .clean-copy, .clean-gallery, .clean-block,
+    .izk-grid,                                                /* Izakaya */
+    .project-nav, footer                                      /* Shared */
+  ) {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: var(--frame-pad);
+    padding-right: var(--frame-pad);
+  }
+  .v2-content { max-width: none; }
+  .side-nav { margin-left: var(--frame-pad); }
+}

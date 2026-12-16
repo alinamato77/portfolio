@@ -1,0 +1,72 @@
+/* ============================================================
+   NAV SUB-MENUS: Work and Playground child lists
+   Desktop side rail (901px and wider): each group's child list opens
+   with a fluid height change. Moving to the other menu closes one
+   and opens the other, and the blue marker pops (springs) to the
+   item under the pointer. The group of the page you are on stays open.
+   The top bar (900px and narrower) keeps the original single links.
+   ============================================================ */
+.nav-sub-wrap { display: none; }
+
+@media (min-width: 901px) {
+  .site-nav .nav-group { display: block; width: 100%; }
+
+  .nav-sub-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .45s var(--ease), opacity .3s var(--ease);
+  }
+  .nav-group.is-open > .nav-sub-wrap { grid-template-rows: 1fr; opacity: 1; }
+
+  .nav-sub {
+    min-height: 0;
+    overflow: hidden;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border-left: 1px solid var(--grey-200);
+  }
+  .nav-sub li:first-child { padding-top: 10px; }
+  .nav-sub li:last-child { padding-bottom: 4px; }
+
+  .site-nav .nav-sub a.nav-sub-link {
+    display: block;
+    padding: 4px 0;
+    font-family: 'Satoshi', 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--muted-2);
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transform: translateX(-4px);
+    transition: color var(--transition), transform .35s var(--ease);
+  }
+  .nav-group.is-open .nav-sub a.nav-sub-link { transform: none; }
+  .site-nav .nav-sub a.nav-sub-link::after { display: none; }
+  .site-nav .nav-sub a.nav-sub-link:hover,
+  .site-nav .nav-sub a.nav-sub-link:focus-visible { color: var(--blue); }
+  .site-nav .nav-sub a.nav-sub-link[aria-current="page"] { color: var(--ink); }
+
+  /* The marker: one pixel-square that springs from item to item */
+  .nav-pop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(var(--pop-x, 0), var(--pop-y, 0)) scale(.4);
+    transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+  }
+  .nav-pop.is-on { opacity: 1; transform: translate(var(--pop-x, 0), var(--pop-y, 0)) scale(1); }
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .nav-sub-wrap, .site-nav .nav-sub a.nav-sub-link, .nav-pop { transition: none; }
+}
