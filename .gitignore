@@ -1,2 +1,8 @@
+# Local only: never published
 node_modules/
 .DS_Store
+_archive/
+.claude/
+.impeccable/
+sftp-config*.json
+publish.sh
