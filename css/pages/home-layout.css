@@ -1,0 +1,53 @@
+/* ============================================================
+   HOME PAGE GRID (index.html only)
+   Outer margins and the 12-column frame for the home page.
+   Loads after home.css.
+   ============================================================ */
+
+/* ============================================================
+   SITE LAYOUT: one grid for the home page
+   - Outer margins: 48px desktop, 24px at 768px and below (section padding in styleguide.css)
+   - Content column: max 1120px, centred, so every section label and its content share one left edge
+   - 12 columns, 24px gutter (16px on phones)
+   - Vertical rhythm: 100px between sections (80px below 768px), 64px from a section label to its content
+   ============================================================ */
+:root {
+  --grid-cols: 12;
+  --grid-gutter: 24px;
+  --content-max: 1120px;
+}
+
+@media (max-width: 600px) {
+  :root { --grid-gutter: 16px; }
+}
+
+/* Every home section lines up on the same content column */
+#work > *, #playground > *, #info > *, #contact > .section-label {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#playground > .section-anchor { margin: 0; }
+
+/* Selected Work: folders 4 columns, preview 8 columns */
+#work .work-browser {
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  max-width: var(--content-max);
+}
+
+#work .work-folder-stack { grid-column: 1 / span 4; }
+
+#work .work-previews { grid-column: 5 / span 8; }
+
+@media (max-width: 1100px) {
+  #work .work-folder-stack { grid-column: 1 / span 5; }
+  #work .work-previews { grid-column: 6 / span 7; }
+}
+
+@media (max-width: 800px) {
+  #work .work-browser { grid-template-columns: 1fr; row-gap: 24px; }
+  #work .work-folder-stack, #work .work-previews { grid-column: 1 / -1; }
+}

@@ -438,9 +438,8 @@ if (moreWorkTrack && moreWorkDots.length) {
 const signatureStage = document.getElementById('signatureStage');
 const signatureSky = document.getElementById('signatureSky');
 const signatureEmail = document.getElementById('signatureEmail');
-const signatureResume = document.getElementById('signatureResume');
 const voxelPlants = [...document.querySelectorAll('.voxel-plant')];
-if (signatureStage && signatureSky && signatureEmail && signatureResume) {
+if (signatureStage && signatureSky && signatureEmail) {
   const signatureLetters = [...document.querySelectorAll('.signature-letter')];
   const sparkColors = ['#2b58d5', '#1b3c9e', '#7c9cff', '#c7d6ff'];
   const cubeFaces = '<i class="vface f"></i><i class="vface r"></i><i class="vface t"></i>';
@@ -583,9 +582,6 @@ if (signatureStage && signatureSky && signatureEmail && signatureResume) {
     setTimeout(() => {
       signatureEmail.classList.add('shown');
     }, Math.max(gardenDuration, nameDuration) + 300);
-    setTimeout(() => {
-      signatureResume.classList.add('shown');
-    }, Math.max(gardenDuration, nameDuration) + 450);
   }
 
   const signatureObserver = new IntersectionObserver((entries) => {
@@ -599,6 +595,43 @@ if (signatureStage && signatureSky && signatureEmail && signatureResume) {
   signatureObserver.observe(signatureStage);
 }
 
+// Playground project details (role, tools, description, goal, target audience).
+// The copy lives on each .more-work-slide as data attributes, so it is edited in index.html.
+function renderProjectDetails(container, slide) {
+  if (!container) return;
+  container.innerHTML = '';
+  if (!slide) return;
+  const d = slide.dataset;
+  const rows = [['Role', d.role], ['Tools', d.tools], ['Goal', d.goal], ['Target audience', d.audience]].filter(([, v]) => v);
+  if (d.title) {
+    const title = document.createElement('h3');
+    title.className = 'project-details-title';
+    title.textContent = d.title;
+    container.appendChild(title);
+  }
+  if (d.desc) {
+    const desc = document.createElement('p');
+    desc.className = 'project-details-desc';
+    desc.textContent = d.desc;
+    container.appendChild(desc);
+  }
+  if (rows.length) {
+    const list = document.createElement('dl');
+    list.className = 'project-details-list';
+    rows.forEach(([label, value]) => {
+      const item = document.createElement('div');
+      const dt = document.createElement('dt');
+      dt.className = 'meta-label';
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = value;
+      item.append(dt, dd);
+      list.appendChild(item);
+    });
+    container.appendChild(list);
+  }
+}
+
 // Video preview lightbox - shared by the Motion and Back-End cards. Each
 // preview plays by itself while its slide is centred; clicking it
 // expands the same blue-bordered browser-chrome window into the center of
@@ -607,10 +640,11 @@ if (signatureStage && signatureSky && signatureEmail && signatureResume) {
 const videoLightbox = document.getElementById('videoLightbox');
 const videoLightboxBackdrop = document.getElementById('videoLightboxBackdrop');
 const videoLightboxCta = document.getElementById('videoLightboxCta');
+const videoLightboxDetails = document.getElementById('videoLightboxDetails');
 const videoPreviews = [
   { browserId: 'moreWorkBrowser', triggerId: 'moreWorkVideoTrigger', videoId: 'moreWorkVideo', links: [{ href: 'projects/motion-design.html', label: 'View Case Study →' }] },
   { browserId: 'backEndBrowser', triggerId: 'backEndVideoTrigger', videoId: 'backEndVideo', links: [{ href: 'https://alinaxdesign.com/aau/ixd608/pawland/', label: 'Visit Site ↗' }, { href: 'https://github.com/alinamato77/ixd608.git', label: 'View on GitHub ↗' }] },
-  { browserId: 'timelineBrowser', triggerId: 'timelineVideoTrigger', videoId: 'timelineVideo', links: [{ href: 'https://www.figma.com/proto/WK2PX9FOJQDuT2RUWDA7Mi/timeline-website---wireframe?node-id=2-2&viewport=92%2C716%2C0.21&t=THNyTqyjMlxsMztu-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2', label: 'View Prototype ↗' }] },
+  { browserId: 'timelineBrowser', triggerId: 'timelineVideoTrigger', videoId: 'timelineVideo', links: [] },
 ];
 
 if (videoLightbox && videoLightboxBackdrop) {
@@ -624,6 +658,7 @@ if (videoLightbox && videoLightboxBackdrop) {
     activePreview.video.currentTime = 0;
     activePreview.video.controls = false;
     activePreview.video.muted = true;
+    if (activePreview.previewSrc) activePreview.video.src = activePreview.previewSrc;
     activePreview.homeParent.insertBefore(activePreview.browser, activePreview.homeNextSibling);
     activePreview = null;
     syncCarouselVideos();
@@ -637,11 +672,15 @@ if (videoLightbox && videoLightboxBackdrop) {
 
     const homeParent = browser.parentNode;
     const homeNextSibling = browser.nextSibling;
+    const slide = browser.closest('.more-work-slide'); // read before the browser moves into the lightbox
 
     trigger.addEventListener('click', () => {
       videoLightbox.insertBefore(browser, videoLightboxCta);
       video.controls = true;
       video.muted = false;
+      // The box plays a light silent copy; the pop-up plays the full video with sound
+      const previewSrc = video.dataset.fullSrc ? video.getAttribute('src') : '';
+      if (previewSrc) video.src = video.dataset.fullSrc;
       if (videoLightboxCta) {
         videoLightboxCta.innerHTML = '';
         (links || []).forEach(({ href, label }) => {
@@ -655,10 +694,12 @@ if (videoLightbox && videoLightboxBackdrop) {
           videoLightboxCta.appendChild(a);
         });
       }
+      renderProjectDetails(videoLightboxDetails, slide);
+      videoLightbox.scrollTop = 0;
       videoLightbox.classList.add('open');
       videoLightboxBackdrop.classList.add('open');
       video.play().catch(() => {});
-      activePreview = { browser, video, homeParent, homeNextSibling };
+      activePreview = { browser, video, previewSrc, homeParent, homeNextSibling };
     });
   });
 
@@ -679,13 +720,16 @@ if (projectLightbox && projectLightboxBackdrop && projectLightboxClose && projec
   const lbImg = projectLightbox.querySelector('.project-lightbox-img');
   const lbVideos = document.getElementById('projectLightboxVideos');
   const lbTitle = projectLightbox.querySelector('.project-lightbox-title');
-  const lbDesc = projectLightbox.querySelector('.project-lightbox-desc');
+  const lbDetails = document.getElementById('projectLightboxDetails');
   const lbLinks = projectLightbox.querySelector('.project-lightbox-links');
   const lbSection = document.getElementById('projectLightboxSection');
 
   function openProjectLightbox(trigger) {
-    lbTitle.textContent = trigger.dataset.title || '';
-    lbDesc.textContent = trigger.dataset.desc || '';
+    const slide = trigger.closest('.more-work-slide');
+    // The details block carries the title and description when the slide has them
+    lbTitle.textContent = slide && slide.dataset.title ? '' : (trigger.dataset.title || '');
+    lbTitle.hidden = !lbTitle.textContent;
+    renderProjectDetails(lbDetails, slide);
 
     lbVideos.innerHTML = '';
     const videoDefs = [1, 2]
@@ -755,6 +799,7 @@ if (projectLightbox && projectLightboxBackdrop && projectLightboxClose && projec
       lbSection.appendChild(row);
     }
 
+    projectLightbox.scrollTop = 0;
     projectLightbox.classList.add('open');
     projectLightboxBackdrop.classList.add('open');
   }
@@ -774,3 +819,24 @@ if (projectLightbox && projectLightboxBackdrop && projectLightboxClose && projec
     if (e.key === 'Escape' && projectLightbox.classList.contains('open')) closeProjectLightbox();
   });
 }
+
+// Deep links from the navigation menu (index.html#pg-motion etc.): bring that
+// Playground project into view and open its details.
+(function () {
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!/^pg-/.test(id)) return;
+    const slide = document.getElementById(id);
+    if (!slide) return;
+    const section = document.getElementById('playground');
+    if (section) section.scrollIntoView({ behavior: 'auto', block: 'start' });
+    const track = slide.closest('.more-work-track');
+    if (track) track.scrollLeft += slide.getBoundingClientRect().left - track.getBoundingClientRect().left - 16;
+    const trigger = slide.querySelector('.more-work-video-trigger, .more-work-preview-trigger');
+    if (trigger) setTimeout(() => trigger.click(), 350);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  // Run as soon as the page is parsed (this script sits at the end of <body>);
+  // waiting for 'load' would also wait for the heavy 3D hero.
+  setTimeout(openFromHash, 0);
+})();

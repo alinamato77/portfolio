@@ -7,7 +7,10 @@
   function availableWidth(el) {
     const parent = el.parentElement;
     const cs = getComputedStyle(parent);
-    return parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const room = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    // Respect the heading's own max-width too (the hero headline caps at 850px).
+    const cap = parseFloat(getComputedStyle(el).maxWidth);
+    return isNaN(cap) ? room : Math.min(room, cap);
   }
 
   function fit(el) {

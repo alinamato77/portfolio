@@ -1,0 +1,60 @@
+/* ============================================================
+   RESUME PAGE (resume.html)
+
+   ============================================================ */
+
+.page-title em {
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 400;
+  color: inherit;
+}
+
+/* ---------- RESUME PAGE ---------- */
+.page-header {
+  padding: 160px 48px 64px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.page-header-left {}
+
+.page-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 16px; }
+
+.page-title { font-family: var(--display); font-size: clamp(48px, calc(7 * var(--vw, 1vw)), 96px); font-weight: 400; line-height: 0.9; }
+
+.pdf-wrap { padding: 64px 48px 120px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+.pdf-frame { width: 100%; max-width: 900px; height: 90vh; border: 0; background: white; }
+
+.pdf-fallback { display: none; width: 100%; max-width: 900px; padding: 48px; background: var(--grey-100); text-align: center; }
+
+.pdf-fallback p { color: var(--muted); margin-bottom: 24px; }
+
+.pdf-fallback a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--primary); padding-bottom: 2px; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  /* Resume page */
+      .page-header { padding: 120px 24px 48px; flex-direction: column; gap: 32px; align-items: flex-start; }
+  .pdf-wrap { padding: 32px 24px 80px; }
+  .pdf-frame { height: 70vh; }
+}
+
+.pdf-frame,
+.pdf-fallback {
+  background: var(--fill);
+  box-shadow:
+    calc(var(--px) * -1) 0 0 0 var(--fill),
+    var(--px) 0 0 0 var(--fill),
+    0 calc(var(--px) * -1) 0 0 var(--fill),
+    0 var(--px) 0 0 var(--fill),
+    0 calc(var(--px) + var(--float)) 0 0 var(--page),
+    0 calc(var(--px) + var(--float) + var(--shade) + var(--inset)) 0 calc(var(--inset) * -1) var(--shadow-ink);
+}
+
+.pdf-fallback { --fill: var(--grey-100); }
+
+.pdf-frame { --fill: #fff; }

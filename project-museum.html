@@ -4,21 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Asian Art Museum | Alina Xie</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styleguide.css">
-<style id="white-page-background">:root{--bg:#ffffff}html,body{background:#ffffff!important}body::before,body::after{background-image:none!important}</style>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styleguide.css?v=20261216">
 </head>
 <body>
 <div class="cursor" id="cursor"></div>
 
-<nav>
+<nav class="site-nav" aria-label="Main navigation">
   <ul class="nav-links">
-    <li><a href="index.html#work">Work</a></li>
-    <li><a href="index.html#about">Other</a></li>
-    <li><a href="index.html" class="nav-alina">Alina</a></li>
-    <li><a href="index.html#moments">Moments</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li class="nav-group" data-nav-group="work">
+      <a href="index.html#work" class="nav-link">Work</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Work projects">
+          <li><a href="case-study-hydrated-cat.html" class="nav-sub-link">Hydrated Cat</a></li>
+          <li><a href="case-study-flux.html" class="nav-sub-link">FLUX</a></li>
+          <li><a href="case-study-izakaya.html" class="nav-sub-link">The Public Izakaya</a></li>
+          <li><a href="case-study-fungolf.html" class="nav-sub-link">FunGolf</a></li>
+          <li><a href="case-study-noting.html" class="nav-sub-link">Notes</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-group" data-nav-group="playground">
+      <a href="index.html#playground" class="nav-link">Playground</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Playground projects">
+          <li><a href="index.html#pg-motion" class="nav-sub-link">Motion Graphic</a></li>
+          <li><a href="index.html#pg-timeline" class="nav-sub-link">Mass Media Timeline</a></li>
+          <li><a href="index.html#pg-pawland" class="nav-sub-link">PawLand</a></li>
+          <li><a href="index.html#pg-museum" class="nav-sub-link">Asian Art Museum</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="index.html" class="nav-link nav-alina vt323-regular">Alina</a></li>
+    <li><a href="index.html#info" class="nav-link">Info</a></li>
+    <li><a href="index.html#contact" class="nav-link nav-hi">[say hi]</a></li>
   </ul>
 </nav>
 
@@ -52,15 +73,15 @@
 
 <div class="presentation-section">
   <p class="section-label">Preview</p>
-  <img class="presentation-img" src="images/home.png" alt="Asian Art Museum website screenshot" />
+  <img class="presentation-img" src="images/home/home.png" alt="Asian Art Museum website screenshot" />
 </div>
 
 <div class="project-nav">
-  <a href="project-flux.html" class="proj-nav-link">
+  <a href="case-study-flux.html" class="proj-nav-link">
     <span>← Previous</span>
     <span class="nav-proj-title">FLUX</span>
   </a>
-  <a href="project-hydrated-cat.html" class="proj-nav-link right">
+  <a href="case-study-hydrated-cat.html" class="proj-nav-link right">
     <span>Back to First →</span>
     <span class="nav-proj-title">Hydrated Cat</span>
   </a>
@@ -74,5 +95,6 @@
 <script src="js/project-museum.js"></script>
 <script src="js/cursor.js"></script>
 <script src="js/fit-headings.js"></script>
+<script src="js/site-nav.js?v=1" defer></script>
 </body>
 </html>

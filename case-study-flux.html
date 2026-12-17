@@ -4,21 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>FLUX Case Study | Alina Xie</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styleguide.css">
-<style id="white-page-background">:root{--bg:#ffffff}html,body{background:#ffffff!important}body::before,body::after{background-image:none!important}</style>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styleguide.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/shared.css?v=20261216">
+  <link rel="stylesheet" href="css/components/content-videos.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/flux.css?v=20261216">
+
 </head>
-<body>
+<body class="flux-page">
 <div class="cursor" id="cursor"></div>
 
-<nav>
+<nav class="site-nav" aria-label="Main navigation">
   <ul class="nav-links">
-    <li><a href="index.html#work">Work</a></li>
-    <li><a href="index.html#about">Other</a></li>
-    <li><a href="index.html" class="nav-alina">Alina</a></li>
-    <li><a href="index.html#moments">Moments</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li class="nav-group" data-nav-group="work">
+      <a href="index.html#work" class="nav-link">Work</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Work projects">
+          <li><a href="case-study-hydrated-cat.html" class="nav-sub-link">Hydrated Cat</a></li>
+          <li><a href="case-study-flux.html" class="nav-sub-link">FLUX</a></li>
+          <li><a href="case-study-izakaya.html" class="nav-sub-link">The Public Izakaya</a></li>
+          <li><a href="case-study-fungolf.html" class="nav-sub-link">FunGolf</a></li>
+          <li><a href="case-study-noting.html" class="nav-sub-link">Notes</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-group" data-nav-group="playground">
+      <a href="index.html#playground" class="nav-link">Playground</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Playground projects">
+          <li><a href="index.html#pg-motion" class="nav-sub-link">Motion Graphic</a></li>
+          <li><a href="index.html#pg-timeline" class="nav-sub-link">Mass Media Timeline</a></li>
+          <li><a href="index.html#pg-pawland" class="nav-sub-link">PawLand</a></li>
+          <li><a href="index.html#pg-museum" class="nav-sub-link">Asian Art Museum</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="index.html" class="nav-link nav-alina vt323-regular">Alina</a></li>
+    <li><a href="index.html#info" class="nav-link">Info</a></li>
+    <li><a href="index.html#contact" class="nav-link nav-hi">[say hi]</a></li>
   </ul>
 </nav>
 
@@ -39,8 +64,8 @@
         </div>
       </div>
       <div class="clean-header-mockups" id="mockupWrap">
-        <img src="images/flux-chronoception.png" alt="Chronoception concept illustration: a brain made of clock faces" class="mockup mockup-back" />
-        <img src="images/flux-hardware.png" alt="FLUX wristband hardware" class="mockup mockup-front" />
+        <img src="images/flux/flux-flow-enter.png" alt="FLUX app home screen in flow state: Locked In for 48 mins" class="mockup mockup-back" />
+        <img src="images/flux/flux-flow-exit.png" alt="FLUX app home screen drifting out of flow: Let's find your Focus" class="mockup mockup-front" />
         <div class="hydration-card" id="hydrationCard">
           <svg class="hydration-ring" viewBox="0 0 56 56">
             <circle class="bg" cx="28" cy="28" r="22" />
@@ -61,7 +86,7 @@
   <div class="ds-meta-grid">
     <div class="clean-meta-item">
       <span class="meta-label">Role</span>
-      <span class="clean-meta-val">UI/UX Designer, UX Researcher</span>
+      <span class="clean-meta-val">Product Designer, UX Researcher</span>
     </div>
     <div class="clean-meta-item">
       <span class="meta-label">Project Type</span>
@@ -238,21 +263,38 @@
       </div>
     </div>
     <div class="ds-card ds-split-media">
-      <img src="images/flux-hardware-diagram.png" alt="Wristband hardware diagram: sensors and controls" />
+      <img src="images/flux/flux-hardware-diagram.png" alt="Wristband hardware diagram: sensors and controls" />
     </div>
   </div>
 </section>
 
 <!-- PROTOTYPE SHOWCASE -->
-<section class="ds-section" id="prototype">
+<section class="ds-section content-videos-section" id="prototype">
   <div class="ds-section-head" data-reveal>
     <p class="ds-eyebrow">Prototype</p>
     <h2 class="ds-title">Three moments in the <em>flow</em></h2>
   </div>
-  <div class="ds-stage ds-card" data-stage data-ar="782 / 1544" data-reveal>
-    <i hidden data-item data-kind="video" data-src="images/flux-flow-enter.mp4" data-title="Enter Flow" data-text="You want to work but aren't yet focused. Tap to begin. FLUX prompts your intention and enables Do Not Disturb across selected apps."></i>
-    <i hidden data-item data-kind="video" data-src="images/flux-flow-exit.mp4" data-title="Exit Flow" data-text="After extended deep focus, fatigue signals emerge. Confirm you want to step out, and FLUX acknowledges it."></i>
-    <i hidden data-item data-kind="video" data-src="images/flux-flow-insight.mp4" data-title="Weekly Insight" data-text="A summary of your flow states across the week, with one actionable tip to protect, extend, or recover your best hours."></i>
+  <div id="flux-final" data-component="content-videos">
+  <div class="content-videos-grid" style="--cv-columns:3">
+    <figure class="content-videos-item" data-video-item data-aspect-ratio="420 / 850">
+      <div class="content-videos-frame" style="aspect-ratio:420 / 850"><div class="content-videos-media">
+        <video src="videos/flux/flux-flow-enter.mp4?v=figma-white-20261120" muted loop playsinline controls preload="metadata" aria-label="Enter Flow"></video>
+      </div></div>
+      <figcaption><h3>Enter Flow</h3><p>You want to work but aren&#x27;t yet focused. Tap to begin. FLUX prompts your intention and enables Do Not Disturb across selected apps.</p></figcaption>
+    </figure>
+    <figure class="content-videos-item" data-video-item data-aspect-ratio="420 / 850">
+      <div class="content-videos-frame" style="aspect-ratio:420 / 850"><div class="content-videos-media">
+        <video src="videos/flux/flux-flow-exit.mp4?v=figma-white-20261120" muted loop playsinline controls preload="metadata" aria-label="Exit Flow"></video>
+      </div></div>
+      <figcaption><h3>Exit Flow</h3><p>After extended deep focus, fatigue signals emerge. Confirm you want to step out, and FLUX acknowledges it.</p></figcaption>
+    </figure>
+    <figure class="content-videos-item" data-video-item data-aspect-ratio="420 / 850">
+      <div class="content-videos-frame" style="aspect-ratio:420 / 850"><div class="content-videos-media">
+        <video src="videos/flux/flux-flow-insight.mp4?v=figma-white-20261120" muted loop playsinline controls preload="metadata" aria-label="Weekly Insight"></video>
+      </div></div>
+      <figcaption><h3>Weekly Insight</h3><p>A summary of your flow states across the week, with one actionable tip to protect, extend, or recover your best hours.</p></figcaption>
+    </figure>
+  </div>
   </div>
 </section>
 
@@ -287,9 +329,9 @@
     <span>← Previous</span>
     <span class="nav-proj-title">Hydrated Cat</span>
   </a>
-  <a href="index.html#about" class="proj-nav-link right">
-    <span>Next to Other Works →</span>
-    <span class="nav-proj-title">Other Works</span>
+  <a href="case-study-izakaya.html" class="proj-nav-link right">
+    <span>Next Project →</span>
+    <span class="nav-proj-title">The Public Izakaya</span>
   </a>
 </div>
 
@@ -298,8 +340,10 @@
   <p>Product Designer in Bay Area</p>
 </footer>
 
+<script defer src="js/components.js?v=20261216"></script>
 <script src="js/case-study.js"></script>
 <script src="js/cursor.js"></script>
-<script src="js/fit-headings.js"></script>
+<script src="js/fit-headings.js?v=2"></script>
+<script src="js/site-nav.js?v=1" defer></script>
 </body>
 </html>

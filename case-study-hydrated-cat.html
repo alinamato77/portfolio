@@ -4,51 +4,78 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Hydrated Cat Case Study | Alina Xie</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="A character-led hydration prototype connecting reminders, quick drink logging, and a responsive cat. Explore the research and design decisions behind the experience.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styleguide.css">
-<style id="white-page-background">:root{--bg:#ffffff}html,body{background:#ffffff!important}body::before,body::after{background-image:none!important}</style>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styleguide.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/shared.css?v=20261216">
+  <link rel="stylesheet" href="css/components/content-videos.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/hydrated-cat.css?v=20261216">
+
 </head>
-<body>
+<body class="hc-page">
+<a class="hc-skip-link" href="#overview">Skip to case study</a>
 <div class="cursor" id="cursor"></div>
 
-<nav>
+<nav class="site-nav" aria-label="Main navigation">
   <ul class="nav-links">
-    <li><a href="index.html#work">Work</a></li>
-    <li><a href="index.html#about">Other</a></li>
-    <li><a href="index.html" class="nav-alina">Alina</a></li>
-    <li><a href="index.html#moments">Moments</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li class="nav-group" data-nav-group="work">
+      <a href="index.html#work" class="nav-link">Work</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Work projects">
+          <li><a href="case-study-hydrated-cat.html" class="nav-sub-link">Hydrated Cat</a></li>
+          <li><a href="case-study-flux.html" class="nav-sub-link">FLUX</a></li>
+          <li><a href="case-study-izakaya.html" class="nav-sub-link">The Public Izakaya</a></li>
+          <li><a href="case-study-fungolf.html" class="nav-sub-link">FunGolf</a></li>
+          <li><a href="case-study-noting.html" class="nav-sub-link">Notes</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-group" data-nav-group="playground">
+      <a href="index.html#playground" class="nav-link">Playground</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Playground projects">
+          <li><a href="index.html#pg-motion" class="nav-sub-link">Motion Graphic</a></li>
+          <li><a href="index.html#pg-timeline" class="nav-sub-link">Mass Media Timeline</a></li>
+          <li><a href="index.html#pg-pawland" class="nav-sub-link">PawLand</a></li>
+          <li><a href="index.html#pg-museum" class="nav-sub-link">Asian Art Museum</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="index.html" class="nav-link nav-alina vt323-regular">Alina</a></li>
+    <li><a href="index.html#info" class="nav-link">Info</a></li>
+    <li><a href="index.html#contact" class="nav-link nav-hi">[say hi]</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <header class="ds-hero ds-hero--cat" id="hero">
-  <div class="ds-hero-card" data-reveal>
+  <div class="ds-hero-card">
     <a href="index.html#work" class="back-link">← Back to Work</a>
     <div class="clean-header-grid">
       <div class="clean-header-text">
-        <p class="ds-eyebrow">Case study · Mobile app</p>
+        <p class="ds-eyebrow">Case study · Academic project</p>
         <h1 class="proj-title">Hydra<em>ted</em> Cat.</h1>
-        <p class="clean-subtitle">A habit-forming hydration companion designed to make water tracking engaging.</p>
+        <p class="clean-subtitle">A playful companion that reminds you to drink water and tracks how much you drink.</p>
         <div class="proj-tags">
           <span class="tag">Product Design</span>
           <span class="tag">Health &amp; Wellness</span>
           <span class="tag">Illustration &amp; Animation</span>
-          <span class="tag">Personal Project</span>
+          <span class="tag">Interaction Design</span>
         </div>
       </div>
-      <div class="clean-header-mockups" id="mockupWrap">
-        <img src="images/hydrated-cat-hero-1.png" alt="Hydrated Cat onboarding screen" class="mockup mockup-back" />
-        <img src="images/hydrated-cat-hero-2.png" alt="Hydrated Cat hydration reminder screen" class="mockup mockup-front" />
+      <div class="clean-header-mockups">
+        <img src="images/hydratedcat/hydrated-cat-hero-1.png" alt="Hydrated Cat onboarding screen" class="mockup mockup-back" />
+        <img src="images/hydratedcat/hydrated-cat-hero-2.png" alt="Hydrated Cat hydration reminder screen" class="mockup mockup-front" />
         <div class="hydration-card" id="hydrationCard">
           <svg class="hydration-ring" viewBox="0 0 56 56">
             <circle class="bg" cx="28" cy="28" r="22" />
-            <circle class="fg" cx="28" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2" id="hydrationRingFg" data-offset="46" />
+            <circle class="fg" cx="28" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2" id="hydrationRingFg" data-offset="107.49" />
           </svg>
           <div class="hydration-card-text">
             <span class="hc-label">Daily Goal</span>
-            <span class="hc-value">6 / 9 cups</span>
+            <span class="hc-value">2 / 9 cups</span>
           </div>
         </div>
       </div>
@@ -65,217 +92,281 @@
     </div>
     <div class="clean-meta-item">
       <span class="meta-label">Project Type</span>
-      <span class="clean-meta-val">0 → 1, Personal Project</span>
+      <span class="clean-meta-val">Academic Project</span>
     </div>
     <div class="clean-meta-item">
       <span class="meta-label">Deliverables</span>
-      <span class="clean-meta-val">UX Research, UI, Prototyping</span>
+      <span class="clean-meta-val">Research, UI, Prototype</span>
     </div>
     <div class="clean-meta-item">
-      <span class="meta-label">Platform</span>
-      <span class="clean-meta-val">iOS, Android</span>
+      <span class="meta-label">Tools</span>
+      <span class="clean-meta-val">Figma</span>
     </div>
   </div>
 </div>
 
-<!-- INTRO -->
-<section class="ds-intro" data-reveal>
-  <div>
+<!-- OVERVIEW -->
+<main id="case-study">
+<div class="hc-contents" role="navigation" aria-label="On this page">
+  <span>On this page</span>
+  <a href="#overview">Overview</a>
+  <a href="#pain-points">Research</a>
+  <a href="#solution">Solution</a>
+  <a href="#research">Decisions</a>
+  <a href="#prototype">Finals</a>
+  <a href="#outcomes">Outcomes</a>
+</div>
+
+<section class="ds-section hc-overview" id="overview" aria-labelledby="overview-title">
+  <div class="hc-overview-heading">
     <p class="ds-eyebrow">Overview</p>
-    <h2 class="ds-statement">Drinking water shouldn't feel like a <em>chore</em>.</h2>
+    <h2 class="ds-title" id="overview-title">Turn a routine task into a moment of connection.</h2>
   </div>
-  <div class="ds-intro-copy">
-    <p>Hydrated Cat pairs a lightweight, one-tap tracking flow with a character-driven companion that reacts to a user's habits in real time, turning a purely functional task into something people actually want to check in on.</p>
-  </div>
-</section>
-
-<!-- SCOPE OF WORK -->
-<section class="ds-scope">
-  <div class="ds-card ds-scope-card" data-reveal>
-    <div class="ds-scope-head">
-      <h2 class="ds-title">Scope of <em>work</em></h2>
-      <p>I led the project end to end, from early user interviews through two rounds of usability testing to a finished, animated prototype.</p>
-    </div>
-    <div class="ds-scope-grid" style="--cols:8;">
-      <div class="ds-phase" style="grid-column:1 / span 3; grid-row:1; --i:0;">Research</div>
-      <div class="ds-phase" style="grid-column:2 / span 3; grid-row:2; --i:1;">Ideation</div>
-      <div class="ds-phase" style="grid-column:3 / span 3; grid-row:3; --i:2;">Wireframes</div>
-      <div class="ds-phase" style="grid-column:4 / span 3; grid-row:4; --i:3;">Usability testing</div>
-      <div class="ds-phase" style="grid-column:5 / span 3; grid-row:5; --i:4;">UI design</div>
-      <div class="ds-phase" style="grid-column:6 / span 3; grid-row:6; --i:5;">Prototype</div>
-    </div>
+  <div class="hc-overview-copy">
+    <p>Hydrated Cat connects drink logging with a cat that reacts to progress. Designed for busy work and study days, the experience brings reminders, quick check-ins, and visible progress into one companion app.</p>
+    <p>My work covered research, interaction design, UI, illustration, and an interactive Figma prototype.</p>
   </div>
 </section>
 
-<!-- PROBLEM -->
-<section class="ds-problem" data-reveal>
+<!-- CHALLENGE -->
+<section class="ds-problem hc-product-problem" id="problem" aria-labelledby="problem-title">
   <div class="ds-problem-inner">
-    <p class="ds-eyebrow">Problem statement</p>
-    <h2 class="ds-problem-text">Most hydration apps fail for the same reason: logging water feels like a <em>chore</em>.</h2>
+    <p class="ds-eyebrow">The challenge</p>
+    <h2 class="ds-problem-text" id="problem-title">Knowing you should drink water doesn't make it easy to remember.</h2>
     <div class="ds-problem-cols">
       <div>
-        <h3>The problem</h3>
-        <p>Generic reminders get ignored until people give up on them entirely.</p>
+        <h3>The barrier</h3>
+        <p>Busy routines push hydration out of mind. Recording a drink can become one more task competing for attention.</p>
       </div>
       <div>
-        <h3>The goal</h3>
-        <p>Make tracking effortless and rewarding, so hydration becomes a habit people want to keep.</p>
+        <h3>The design goal</h3>
+        <p>Make each check-in quick to complete, easy to understand, and encouraging to return to.</p>
       </div>
     </div>
   </div>
+</section>
+
+<!-- RESEARCH: THE EVERYDAY PROBLEM AND EARLY PROTOTYPE FRICTION -->
+<section class="ds-section hc-pain-points" id="pain-points" aria-labelledby="pain-points-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Research &amp; pain points</p>
+    <h2 class="ds-title" id="pain-points-title">Motivation needs an easy next step.</h2>
+  </div>
+  <div class="hc-research-conclusion">
+    <h3 class="hc-proof-label">Conclusion</h3>
+    <p>Busy schedules and forgetting make it hard to drink water consistently. Based on 22 survey responses and 5 interviews, I focused on timely reminders and a clear way to record how much water someone drinks.</p>
+  </div>
+  <details class="hc-research-details">
+    <summary>User testing</summary>
+    <div class="hc-research-evidence">
+    <p class="hc-proof-note">Survey and interview findings establish the context below; Round 1 prototype testing highlights where users needed clearer guidance.</p>
+  <div class="hc-survey-grid" aria-label="Reported barriers in the survey">
+    <div class="hc-paper-card hc-survey-stat"><strong>45.5<span>%</span></strong><p>selected a busy schedule or lack of time as a barrier.<small>10 of 22 survey respondents</small></p></div>
+    <div class="hc-paper-card hc-survey-stat"><strong>40.9<span>%</span></strong><p>selected forgetting to drink as a barrier.<small>9 of 22 survey respondents</small></p></div>
+  </div>
+  <p class="hc-proof-note">Survey n=22 · Multiple responses allowed.</p>
+  <div class="hc-proof-grid hc-pain-grid">
+    <article class="hc-paper-card hc-pain-card">
+      <p class="hc-proof-label">01 · Remembering</p>
+      <h3>Water slips out of mind.</h3>
+      <blockquote><p>“Most of the time I just forget… I have to set alarms to remind myself.”</p></blockquote>
+      <div class="hc-proof-source"><span>Interview excerpt</span></div>
+    </article>
+    <article class="hc-paper-card hc-pain-card">
+      <p class="hc-proof-label">02 · Finding the action</p>
+      <h3>The next step is unclear.</h3>
+      <blockquote><p>“I don't know what I have to do.”</p></blockquote>
+      <div class="hc-proof-source"><span>Usability testing · Round 1</span></div>
+    </article>
+    <article class="hc-paper-card hc-pain-card">
+      <p class="hc-proof-label">03 · Unnecessary effort</p>
+      <h3>Setup feels like work.</h3>
+      <blockquote><p>“I don't like to think when I use the apps.”</p></blockquote>
+      <div class="hc-proof-source"><span>Usability testing · Round 1</span></div>
+    </article>
+  </div>
+    </div>
+  </details>
 </section>
 
 <!-- RESEARCH INSIGHTS -->
-<section class="ds-section" id="research">
-  <div class="ds-section-head" data-reveal>
-    <p class="ds-eyebrow">Research</p>
-    <h2 class="ds-title">Three insights that reshaped the <em>product</em></h2>
-    <p>Interviews and two rounds of usability testing kept pointing to the same three fixes.</p>
+<section class="ds-section hc-insights content-selection" data-layout="content-selection" data-variant="rows" id="insights" aria-labelledby="insights-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Insights</p>
+    <h2 class="ds-title" id="insights-title">What the research revealed.</h2>
   </div>
-  <div class="ds-insights" data-reveal>
-    <article class="ds-card ds-insight" data-reveal-item>
-      <span class="ds-insight-no">Insight 01</span>
-      <h3>Logging has to cost almost nothing</h3>
-      <div class="ds-insight-visual">
-        <div class="ds-bignum">1<small>tap</small></div>
-      </div>
-      <p class="ds-insight-cap">Testing showed high interaction costs were driving users away, so logging a drink was cut to a single tap on the home screen.</p>
-    </article>
-    <article class="ds-card ds-insight" data-reveal-item>
-      <span class="ds-insight-no">Insight 02</span>
-      <h3>A companion beats a checklist</h3>
-      <div class="ds-insight-visual ds-insight-visual--shot">
-        <img src="images/hydrated-cat-hero-2.png" alt="Hydrated Cat home screen with the smiling cat companion" />
-      </div>
-      <p class="ds-insight-cap">Users said the static version felt flat and transactional, so the Cat now gives emotional feedback, smiling on hydration.</p>
-    </article>
-    <article class="ds-card ds-insight" data-reveal-item>
-      <span class="ds-insight-no">Insight 03</span>
-      <h3>Trust needs a reason</h3>
-      <div class="ds-insight-visual ds-insight-visual--shot">
-        <img src="images/hydrated-cat-hero-1.png" alt="Hydrated Cat onboarding screen explaining why data is needed" />
-      </div>
-      <p class="ds-insight-cap">Testers hesitated to share biological data, so onboarding was rewritten to explain upfront why it's needed.</p>
-    </article>
+  <ol class="content-selection-rows">
+    <li class="content-selection-row" data-content-row>
+      <h3>Intention isn't a daily habit.</h3>
+      <p>Wanting to drink more does not always translate into action. Support needs to fit into everyday routines, beyond explaining why hydration matters.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>A reminder is only the beginning.</h3>
+      <p>Remembering and completing a check-in are separate challenges. Once prompted, people still need a clear path to record their drink.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>Focus on barriers an app can address.</h3>
+      <p>Forgetting to drink and lacking access to water are different problems. This project focuses on remembering and recording, where an app can offer direct support.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- SOLUTION: THE USER'S EXPERIENCE, BEFORE THE DESIGNER'S DECISIONS -->
+<section class="ds-section hc-solution" id="solution" aria-labelledby="solution-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">The experience</p>
+    <h2 class="ds-title" id="solution-title">Remind. Record. Respond.</h2>
+  </div>
+  <ol class="hc-proof-grid hc-loop-grid" aria-label="The three-part hydration experience">
+    <li class="hc-paper-card hc-loop-card">
+      <span class="hc-loop-index">01 · Before</span>
+      <h3>Remind</h3>
+      <p>Set reminder times around the day, giving the next check-in a place in the routine.</p>
+    </li>
+    <li class="hc-paper-card hc-loop-card">
+      <span class="hc-loop-index">02 · During</span>
+      <h3>Record</h3>
+      <p>Choose a drink and amount on Home, then log it beside the daily progress.</p>
+    </li>
+    <li class="hc-paper-card hc-loop-card">
+      <span class="hc-loop-index">03 · After</span>
+      <h3>Respond</h3>
+      <p>See the count update and the cat react. Review progress and collect drink puzzle pieces.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- SIGNATURE INTERACTION -->
+<section class="ds-section hc-companion" id="companion" aria-labelledby="companion-title">
+  <div class="hc-companion-layout">
+    <div class="hc-companion-copy">
+      <p class="ds-eyebrow">The companion</p>
+      <h2 class="ds-title" id="companion-title">The cat is part of the feedback.</h2>
+      <p>A recorded drink changes the daily count and the cat's expression. Keeping the action and response together makes the result visible in the same place.</p>
+      <p>The illustration gives a small, repetitive task a friendly character. The next iteration builds on this connection through play, rewards, and emotional support.</p>
+      <div class="hc-companion-parts"><span>Daily progress</span><span>Cat response</span><span>Home logging</span></div>
+    </div>
+    <figure class="hc-companion-visual">
+      <img src="images/hydratedcat/hydrated-cat-hero-2.png" alt="Home screen showing daily progress, the cat companion, drink choices, and amount controls" width="350" loading="lazy">
+    </figure>
   </div>
 </section>
 
-<!-- PERSONAS -->
-<section class="ds-section" id="personas">
-  <div class="ds-section-head" data-reveal>
-    <p class="ds-eyebrow">Personas</p>
-    <h2 class="ds-title">Two people, one <em>habit</em></h2>
-    <p>Two personas emerged from interviews and usability testing.</p>
+<!-- RESEARCH AND USER TESTING → DESIGN DECISIONS -->
+<section class="ds-section hc-narrative content-selection" data-layout="content-selection" data-variant="rows" id="research" aria-labelledby="research-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Design decisions</p>
+    <h2 class="ds-title" id="research-title">Designing the core experience from the ground up.</h2>
   </div>
-  <div class="ds-people" data-reveal>
-    <article class="ds-card ds-person" data-reveal-item>
-      <div class="ds-person-top">
-        <div class="ds-person-avatar pink"><img src="images/character/persona-female.png" alt="Emily persona illustration" /></div>
-        <div>
-          <p class="ds-person-name">Emily</p>
-          <p class="ds-person-meta">26 · Product Manager · Seattle, WA</p>
-        </div>
-      </div>
-      <div class="ds-person-block">
-        <span class="meta-label">Core needs</span>
-        <p><strong>Sustained Vitality:</strong> Maintaining energy for work and exercise.</p>
-      </div>
-      <div class="ds-person-block">
-        <span class="meta-label">Pain point</span>
-        <p><strong>False Productivity:</strong> Thinks stopping to fetch water is a "waste of time," prioritizing output over her own biology.</p>
-      </div>
-      <div class="ds-person-block">
-        <span class="meta-label">Behavior</span>
-        <p>Often goes 6+ hours without a sip during back-to-back meetings, then "binge drinks" at night.</p>
-      </div>
+  <ol class="content-selection-rows">
+    <li class="content-selection-row" data-content-row>
+      <h3 id="logging-title">Keep the action on Home</h3>
+      <p>I placed drink selection, amount controls, and logging on Home, beside daily progress. Keeping the core action in one place gives people a clear starting point for recording a drink.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3 id="feedback-title">Give each log a response</h3>
+      <p>I designed the cat to smile after a drink is logged, connecting the updated count with an encouraging response. The character makes the result of the action visible and personal.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3 id="setup-title">Make setup understandable</h3>
+      <p>I centered setup on a daily goal and included an explanation of the personal information requested. These choices give users context for the inputs and a clear target to begin with.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- FINALS -->
+<section class="ds-section hc-finals content-videos-section" id="prototype" aria-labelledby="finals-title">
+  <div class="ds-section-head">
+    <h2 class="ds-title" id="finals-title">Finals</h2>
+  </div>
+  <div data-component="content-videos" data-initial-index="1">
+  <div class="content-videos-grid" style="--cv-columns:4">
+    <figure class="content-videos-item" data-video-item data-aspect-ratio="832 / 1778">
+      <div class="content-videos-frame" style="aspect-ratio:832 / 1778"><div class="content-videos-media">
+        <video src="videos/hydratedcat/hydratedcat_setup.mp4" poster="images/hydratedcat/hydratedcat_setup-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Setup"></video>
+      </div></div>
+      <figcaption><h3>Setup</h3><p>Customize your daily water goal.</p></figcaption>
+    </figure>
+    <figure class="content-videos-item" data-video-item data-aspect-ratio="832 / 1778">
+      <div class="content-videos-frame" style="aspect-ratio:832 / 1778"><div class="content-videos-media">
+        <video src="videos/hydratedcat/hydratedcat_checkin.mp4" poster="images/hydratedcat/hydratedcat_checkin-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Check-in"></video>
+      </div></div>
+      <figcaption><h3>Check-in</h3><p>One-tap logging for quick, effortless check-ins.</p></figcaption>
+    </figure>
+    <figure class="content-videos-item" data-video-item data-aspect-ratio="720 / 1538">
+      <div class="content-videos-frame" style="aspect-ratio:720 / 1538"><div class="content-videos-media">
+        <video src="videos/hydratedcat/hydratedcat_notification.mp4" poster="images/hydratedcat/hydratedcat_notification-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Notification"></video>
+      </div></div>
+      <figcaption><h3>Notification</h3><p>Set smart reminders.</p></figcaption>
+    </figure>
+    <figure class="content-videos-item" data-video-item data-aspect-ratio="720 / 1538">
+      <div class="content-videos-frame" style="aspect-ratio:720 / 1538"><div class="content-videos-media">
+        <video src="videos/hydratedcat/hydratedcat_gamification.mp4" poster="images/hydratedcat/hydratedcat_gamification-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Gamification"></video>
+      </div></div>
+      <figcaption><h3>Gamification</h3><p>Build streaks and complete tasks to unlock block puzzles.</p></figcaption>
+    </figure>
+  </div>
+  </div>
+</section>
+
+<!-- DESIGN OUTCOMES AND TESTING REFLECTION -->
+<section class="ds-section hc-design-outcomes content-selection" data-layout="content-selection" id="outcomes" aria-labelledby="outcomes-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Design outcomes</p>
+    <h2 class="ds-title" id="outcomes-title">A connected hydration experience.</h2>
+  </div>
+  <div class="hc-proof-grid hc-design-outcome-grid">
+    <article class="hc-paper-card hc-design-outcome">
+      <p class="hc-proof-label">The core task</p>
+      <h3>A focused check-in</h3>
+      <p>Drink choice, amount controls, and logging sit beside daily progress, bringing the recurring task onto one screen.</p>
     </article>
-    <article class="ds-card ds-person" data-reveal-item>
-      <div class="ds-person-top">
-        <div class="ds-person-avatar blue"><img src="images/character/persona-male.png" alt="Alexander persona illustration" /></div>
-        <div>
-          <p class="ds-person-name">Alexander</p>
-          <p class="ds-person-meta">33 · Banker · San Jose, CA</p>
-        </div>
-      </div>
-      <div class="ds-person-block">
-        <span class="meta-label">Core needs</span>
-        <p>Needs a psychological reward to make the boring act of drinking water feel satisfying.</p>
-      </div>
-      <div class="ds-person-block">
-        <span class="meta-label">Pain point</span>
-        <p>Feels boring to record drinking.</p>
-      </div>
-      <div class="ds-person-block">
-        <span class="meta-label">Behavior</span>
-        <p>Prioritizes taste over hydration, often choosing soda or flavored lattes because plain water feels "boring."</p>
-      </div>
+    <article class="hc-paper-card hc-design-outcome">
+      <p class="hc-proof-label">The interaction</p>
+      <h3>Feedback with character</h3>
+      <p>A cat reaction accompanies the updated count, connecting each recorded drink to a visible, encouraging response.</p>
+    </article>
+    <article class="hc-paper-card hc-design-outcome">
+      <p class="hc-proof-label">The system</p>
+      <h3>One visual language</h3>
+      <p>The blue cat, activity illustrations, drink icons, and progress views connect setup, reminders, and check-ins.</p>
     </article>
   </div>
-</section>
-
-<!-- PROTOTYPE SHOWCASE -->
-<section class="ds-section" id="prototype">
-  <div class="ds-section-head" data-reveal>
-    <p class="ds-eyebrow">Prototype</p>
-    <h2 class="ds-title">From first tap to <em>streak</em></h2>
-  </div>
-  <div class="ds-stage ds-card" data-stage data-ar="393 / 850" data-reveal>
-    <i hidden data-item data-kind="video" data-src="images/videos/hydrated-cat-prototype.mp4" data-poster="images/hydrated-cat-prototype-poster.jpg" data-title="Select your drink" data-text="Onboarding through daily logging in motion."></i>
-    <i hidden data-item data-kind="image" data-src="images/hydrated-cat-screen-1.png" data-title="Set the goal" data-text="A quick 3-step flow captures activity level and recommends a daily water goal, with no manual math required."></i>
-    <i hidden data-item data-kind="image" data-src="images/hydrated-cat-screen-3.png" data-title="Tune the reminders" data-text="Users control notification frequency and active hours, so nudges feel considerate, not naggy."></i>
-    <i hidden data-item data-kind="image" data-src="images/hydrated-cat-screen-4.png" data-title="See the streak" data-text="A monthly calendar view turns consistency into a visible, rewarding pattern, with puzzle pieces unlocked for hitting goals."></i>
+  <div class="hc-testing-reflection">
+    <h3>What testing contributed</h3>
+    <p>One Round 2 summary described the layout as cute and clear. The same round also identified logging, navigation, and reward explanations as refinement priorities.</p>
+    <details class="hc-testing-details">
+      <summary>Prototype testing notes and limits</summary>
+      <div class="hc-testing-detail-copy">
+        <p>Of five Round 2 session summaries, two flagged uncertainty about logging or the next action, and two described difficulty returning Home. These are counts of documented themes; they can overlap and are not task-success rates.</p>
+        <p>The observations informed design priorities. Follow-up testing is needed to assess task success in the final prototype and longer-term use.</p>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- OUTCOMES -->
-<section class="ds-section" id="outcomes">
-  <div class="ds-section-head" data-reveal>
-    <p class="ds-eyebrow">Outcomes</p>
-    <h2 class="ds-title">What changed because of <em>testing</em></h2>
+<!-- REFLECTION -->
+<section class="ds-section hc-reflection content-selection" data-layout="content-selection" data-variant="rows" id="reflection" aria-labelledby="reflection-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Reflection</p>
+    <h2 class="ds-title" id="reflection-title">What I learned from designing Hydrated Cat.</h2>
   </div>
-  <div class="ds-list" data-reveal>
-    <div class="ds-list-item" data-reveal-item>
-      <span class="ds-list-num">01</span>
-      <p class="ds-list-lead">Cut logging to a single tap</p>
-      <p class="ds-list-desc">on the home screen, after testing showed high interaction costs were driving users away.</p>
-    </div>
-    <div class="ds-list-item" data-reveal-item>
-      <span class="ds-list-num">02</span>
-      <p class="ds-list-lead">Gave the Cat companion emotional feedback</p>
-      <p class="ds-list-desc">"smiling on hydration" after users said the static version felt flat and transactional.</p>
-    </div>
-    <div class="ds-list-item" data-reveal-item>
-      <span class="ds-list-num">03</span>
-      <p class="ds-list-lead">Rewrote onboarding around transparency</p>
-      <p class="ds-list-desc">explaining upfront why biological data is needed, after testers hesitated to share it.</p>
-    </div>
-  </div>
+  <ol class="content-selection-rows">
+    <li class="content-selection-row" data-content-row>
+      <h3>Clarity comes before delight</h3>
+      <p>Positive reactions to the visual design coexisted with confusion about logging and navigation. I learned to judge the core flow by whether people understand what to do, not just how much they like its appearance.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>Encouragement needs care</h3>
+      <p>The cat made feedback feel personal, but a sad expression could also create guilt. I learned to consider how the companion supports someone after a missed goal, as well as how it celebrates progress.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>A prototype cannot prove a habit</h3>
+      <p>Testing revealed interaction issues and reactions to the concept. It did not establish lasting changes in hydration. I would need to study repeated use over time before claiming the design helps build a habit.</p>
+    </li>
+  </ol>
 </section>
-
-<!-- NEXT STEPS -->
-<section class="ds-section" id="next">
-  <div class="ds-section-head" data-reveal>
-    <p class="ds-eyebrow">What's next</p>
-    <h2 class="ds-title">Where the Cat goes <em>from here</em></h2>
-  </div>
-  <div class="ds-list" data-reveal>
-    <div class="ds-list-item" data-reveal-item>
-      <span class="ds-list-num">01</span>
-      <p class="ds-list-lead">Beverage analysis</p>
-      <p class="ds-list-desc">Track caffeine, sugar and alcohol alongside water for a fuller picture of health, not just hydration.</p>
-    </div>
-    <div class="ds-list-item" data-reveal-item>
-      <span class="ds-list-num">02</span>
-      <p class="ds-list-lead">Social accountability</p>
-      <p class="ds-list-desc">Add hydration buddies and leaderboards to turn motivation into positive social pressure.</p>
-    </div>
-    <div class="ds-list-item" data-reveal-item>
-      <span class="ds-list-num">03</span>
-      <p class="ds-list-lead">Expanded rewards</p>
-      <p class="ds-list-desc">Unlockable accessories and a richer incentive system to keep streaks interesting long-term.</p>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- PROJECT NAV -->
 <div class="project-nav ds-closing">
@@ -293,8 +384,9 @@
   <p>Product Designer in Bay Area</p>
 </footer>
 
+<script defer src="js/components.js?v=20261216"></script>
 <script src="js/case-study.js"></script>
 <script src="js/cursor.js"></script>
-<script src="js/fit-headings.js"></script>
+<script src="js/site-nav.js?v=1" defer></script>
 </body>
 </html>

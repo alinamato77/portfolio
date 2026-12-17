@@ -3,74 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <title>Transparent Stargazing Interactive</title>
-  <style>
-    body {
-      margin: 0;
-      /* 假设你网页原本的浅灰背景 */
-      background-color: #f5f5f7; 
-      font-family: monospace;
-    }
-
-    /* 容器设为完全透明 */
-    .sky-container {
-      position: relative;
-      width: 100%;
-      height: 1040px;
-      background: transparent; 
-      overflow: hidden;
-      cursor: crosshair;
-      user-select: none;
-    }
-
-    /* 1. 背景星座层：字号加大、透明度调低，隐隐闪烁 */
-    .constellation-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .constellation {
-      position: absolute;
-      font-family: monospace;
-      font-size: 22px; /* 大号字 */
-      line-height: 1.2;
-      white-space: pre;
-      color: #64748b; /* 低饱和度蓝灰 */
-      opacity: 0.18;  /* 隐隐约约 */
-      animation: breathe 7s infinite ease-in-out;
-    }
-
-    @keyframes breathe {
-      0%, 100% { opacity: 0.08; transform: scale(0.98); }
-      50% { opacity: 0.28; transform: scale(1.02); }
-    }
-
-    /* 2. 交互生成的流星/星星：大字号 + 疏散轨迹 */
-    .star-node {
-      position: absolute;
-      z-index: 1;
-      font-family: monospace;
-      font-weight: bold;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      transition: opacity 1.8s ease-out, transform 1.8s ease-out;
-      white-space: pre;
-    }
-
-    .twinkle {
-      animation: twinkle 2.5s infinite ease-in-out;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 1; }
-    }
-  </style>
-<style id="white-page-background">:root{--bg:#ffffff}html,body{background:#ffffff!important}body::before,body::after{background-image:none!important}</style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/pages/sky-stars.css?v=20261216">
 </head>
 
 <body>

@@ -1,0 +1,145 @@
+/* ============================================================
+   INFO PAGE (info.html)
+
+   ============================================================ */
+
+.info-heading em {
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 400;
+  color: inherit;
+}
+
+.download-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--bg); background: var(--ink-card);
+  font-family: var(--sans); font-weight: 700;
+  text-decoration: none; padding: 14px 28px;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.download-btn:hover { background: var(--blue); transform: translateY(-2px); }
+
+.download-btn:active { transform: translateY(4px); }
+
+/* ---------- INFO PAGE ---------- */
+.info-hero { padding: 160px 48px 80px; }
+
+.info-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1160px; margin: 0 auto; }
+
+.info-heading { font-family: var(--display); font-size: clamp(48px, calc(6 * var(--vw, 1vw)), 84px); font-weight: 400; line-height: 0.95; color: var(--ink); margin-bottom: 32px; }
+
+.info-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 16px; }
+
+.info-journey { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+.info-journey li { font-size: 17px; color: var(--ink); line-height: 1.5; }
+
+.info-journey em { font-style: normal; color: #2B58D5; font-weight: 600; }
+
+.info-journey-current { font-family: var(--display); font-size: 20px; font-weight: 400; color: var(--ink); }
+
+.info-journey-years { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+.info-resume-actions { display: flex; align-items: center; margin-top: 28px; scroll-margin-top: 100px; }
+
+.info-hero-photo { position: relative; display: flex; align-items: center; justify-content: center; }
+
+.info-photo-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  background: rgba(17, 17, 17, 0.55);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+}
+
+.info-photo-frame {
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  clip-path: url(#infoFlowerClip);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.info-photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Auto-scrolling marquee of behind-the-scenes photos/videos */
+.info-marquee-section { padding: 40px 0 120px; }
+
+.info-marquee-section .section-label { padding: 0 48px; }
+
+.info-marquee { padding: 6px 0 16px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+
+.info-marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: infoMarqueeScroll 32s linear infinite;
+}
+
+.info-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 220px;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #000;
+}
+
+.info-card-inner { width: 100%; height: 100%; overflow: hidden; }
+
+.info-card-inner img,
+.info-card-inner video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  /* Info page */
+      .info-hero { padding: 120px 24px 48px; }
+  .info-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .info-hero-photo { order: -1; }
+  .info-photo-frame { width: min(100%, 320px); }
+  .info-marquee-section { padding: 24px 0 80px; }
+  .info-marquee-section .section-label { padding: 0 24px; }
+  .info-card { width: 160px; }
+}
+
+.info-card,
+.download-btn {
+  background: var(--fill);
+  box-shadow:
+    calc(var(--px) * -1) 0 0 0 var(--fill),
+    var(--px) 0 0 0 var(--fill),
+    0 calc(var(--px) * -1) 0 0 var(--fill),
+    0 var(--px) 0 0 var(--fill),
+    0 calc(var(--px) + var(--float)) 0 0 var(--page),
+    0 calc(var(--px) + var(--float) + var(--shade) + var(--inset)) 0 calc(var(--inset) * -1) var(--shadow-ink);
+}
+
+.info-card { --fill: #000; --px: 4px; --inset: 4px; }
+
+.download-btn { --px: 3px; --float: 5px; --shade: 5px; --inset: 3px; }
+
+.download-btn { --fill: var(--ink-card); }
+
+.download-btn:hover { --fill: var(--blue); }
+
+.download-btn:hover { --float: 9px; }
+
+.download-btn:active { --float: 3px; }
+
+.info-photo-badge { clip-path: var(--notch-3); }

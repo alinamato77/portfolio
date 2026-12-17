@@ -3,30 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Alina Xie | UI/UX Designer</title>
+  <title>Alina Xie | Product Designer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styleguide.css">
-<style id="character-banner-style">
-#home .v2-card{border:0;background:transparent;box-shadow:none}
-#home .v2-card::before,#home .v2-card::after{display:none}
-#home .v2-card-top{flex-direction:column;align-items:center;gap:24px}
-#home .v2-headline{width:100%;flex:none;text-align:center}
-.alina-character-view{order:-1;display:block;width:100%;max-width:720px;height:420px;margin:0 auto;border:0;background:transparent}
-@media(max-width:600px){.alina-character-view{height:340px}}
-</style><style id="white-page-background">:root{--bg:#ffffff}html,body{background:#ffffff!important}body::before,body::after{background-image:none!important}</style>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styleguide.css?v=20261216">
+  <link rel="stylesheet" href="css/pages/info.css?v=20261216">
+  <link rel="stylesheet" href="css/pages/home.css?v=20261216">
+  <link rel="stylesheet" href="css/pages/home-layout.css?v=20261216">
 </head>
 <body>
 <div class="cursor" id="cursor"></div>
 
-<nav>
+<nav class="site-nav" aria-label="Main navigation">
   <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#about">Other</a></li>
-    <li><a href="index.html" class="nav-alina">Alina</a></li>
-    <li><a href="#moments">Moments</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li class="nav-group" data-nav-group="work">
+      <a href="#work" class="nav-link">Work</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Work projects">
+          <li><a href="case-study-hydrated-cat.html" class="nav-sub-link">Hydrated Cat</a></li>
+          <li><a href="case-study-flux.html" class="nav-sub-link">FLUX</a></li>
+          <li><a href="case-study-izakaya.html" class="nav-sub-link">The Public Izakaya</a></li>
+          <li><a href="case-study-fungolf.html" class="nav-sub-link">FunGolf</a></li>
+          <li><a href="case-study-noting.html" class="nav-sub-link">Notes</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-group" data-nav-group="playground">
+      <a href="#playground" class="nav-link">Playground</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Playground projects">
+          <li><a href="index.html#pg-motion" class="nav-sub-link">Motion Graphic</a></li>
+          <li><a href="index.html#pg-timeline" class="nav-sub-link">Mass Media Timeline</a></li>
+          <li><a href="index.html#pg-pawland" class="nav-sub-link">PawLand</a></li>
+          <li><a href="index.html#pg-museum" class="nav-sub-link">Asian Art Museum</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="index.html" class="nav-link nav-alina vt323-regular">Alina</a></li>
+    <li><a href="#info" class="nav-link">Info</a></li>
+    <li><a href="#contact" class="nav-link nav-hi">[say hi]</a></li>
   </ul>
 </nav>
 
@@ -53,12 +69,12 @@
           <iframe class="alina-character-view" src="character-3d.html?embed=1&v=3" title="Alina interactive 3D character, drag to rotate" loading="eager"></iframe>
         </div>
         <h1 class="v2-headline">Good design makes things <span class="v2-rotator-wrap"><span class="v2-rotator" id="heroRotator"></span><span class="v2-rotator-cursor">|</span>.</span></h1>
+        <p class="v2-role">Product designer · Bay Area</p>
       </div>
 
       <button class="v2-terminal-toggle" id="v2TerminalToggle" aria-label="Open terminal window" aria-pressed="false">&gt;<span class="v2-caret">_</span></button>
     </div>
 
-    <a href="#work" class="v2-scroll-cue">View Work ↓</a>
   </div>
 
   <div class="v2-terminal-backdrop" id="v2TerminalBackdrop"></div>
@@ -74,81 +90,101 @@
 </section>
 
 <!-- WORK -->
-<section id="work">
+<section id="work" aria-label="Selected work">
   <p class="section-label">Selected Work</p>
-  <div class="projects">
-
-    <!-- 01 Hydrated Cat -->
-    <div class="project-item" data-observe>
-      <span class="project-badge">Project 01</span>
-      <div class="project-info">
-        <h2 class="project-title">Hydra<em>ted</em> Cat</h2>
-        <div class="project-tags">
-          <span class="tag">Product Design</span>
-          <span class="tag">Health &amp; Wellness</span>
-          <span class="tag">Illustration &amp; Animation</span>
-          <span class="tag">Personal Project</span>
-        </div>
-        <p class="project-desc">A gamification hydration tracking app featuring a friendly cat companion that makes drinking water engaging. </p>
-        <div class="project-actions">
-          <a class="project-case" href="project-hydrated-cat.html">View Case Study →</a>
-          <a class="project-link" href="https://www.figma.com/proto/6rPmnjkzL2LmhlWoAtVRyu/prototype-v2--Copy-?node-id=3-3991&viewport=21%2C282%2C0.1&t=goUUN6p41hgrRSGd-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=3%3A3991&show-proto-sidebar=1&page-id=0%3A1" target="_blank" rel="noopener">Prototype ↗</a>
-        </div>
+  <div class="work-browser">
+    <div class="work-folder-stack" role="tablist" aria-label="Choose a project" aria-orientation="vertical">
+      <button class="work-folder work-folder--cat" type="button" role="tab" id="work-tab-cat" aria-label="Hydrated Cat" aria-controls="work-panel-cat" aria-selected="true" tabindex="0">
+        <span class="work-folder-tab"><svg class="work-folder-icon" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 4V1h7l3 3h8v11H1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 6h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="work-folder-title">Hydrated Cat</span></span>
+        <span class="work-folder-body">
+          <span class="work-folder-tags"><span class="tag">Product Design</span><span class="tag">Health &amp; Wellness</span><span class="tag">Illustration &amp; Animation</span><span class="tag">Personal Project</span></span>
+          <span class="work-folder-footer"><span class="work-folder-status">Open folder</span><span class="work-folder-number" aria-hidden="true">01 / 05</span></span>
+        </span>
+      </button>
+      <button class="work-folder work-folder--flux" type="button" role="tab" id="work-tab-flux" aria-label="FLUX" aria-controls="work-panel-flux" aria-selected="false" tabindex="-1">
+        <span class="work-folder-tab"><svg class="work-folder-icon" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 4V1h7l3 3h8v11H1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 6h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="work-folder-title">FLUX</span></span>
+        <span class="work-folder-body">
+          <span class="work-folder-tags"><span class="tag">AI Product Design</span><span class="tag">Figma Make</span><span class="tag">Hardware &amp; Software Design</span><span class="tag">Group Project</span><span class="tag">FigmaBuild 2026</span></span>
+          <span class="work-folder-footer"><span class="work-folder-status">Select folder</span><span class="work-folder-number" aria-hidden="true">02 / 05</span></span>
+        </span>
+      </button>
+      <button class="work-folder work-folder--brand" type="button" role="tab" id="work-tab-brand" aria-label="The Public Izakaya" aria-controls="work-panel-brand" aria-selected="false" tabindex="-1">
+        <span class="work-folder-tab"><svg class="work-folder-icon" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 4V1h7l3 3h8v11H1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 6h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="work-folder-title">The Public Izakaya</span></span>
+        <span class="work-folder-body">
+          <span class="work-folder-tags"><span class="tag">Brand Identity</span><span class="tag">Menu Design</span><span class="tag">Website Design</span></span>
+          <span class="work-folder-footer"><span class="work-folder-status">Select folder</span><span class="work-folder-number" aria-hidden="true">03 / 05</span></span>
+        </span>
+      </button>
+      <button class="work-folder work-folder--fungolf" type="button" role="tab" id="work-tab-fungolf" aria-label="FunGolf" aria-controls="work-panel-fungolf" aria-selected="false" tabindex="-1">
+        <span class="work-folder-tab"><svg class="work-folder-icon" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 4V1h7l3 3h8v11H1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 6h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="work-folder-title">FunGolf</span></span>
+        <span class="work-folder-body">
+          <span class="work-folder-tags"><span class="tag">AR / Smart Glasses</span><span class="tag">Product Design</span><span class="tag">Mobile App</span></span>
+          <span class="work-folder-footer"><span class="work-folder-status">Select folder</span><span class="work-folder-number" aria-hidden="true">04 / 05</span></span>
+        </span>
+      </button>
+      <button class="work-folder work-folder--noting" type="button" role="tab" id="work-tab-noting" aria-label="Notes" aria-controls="work-panel-noting" aria-selected="false" tabindex="-1">
+        <span class="work-folder-tab"><svg class="work-folder-icon" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 4V1h7l3 3h8v11H1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 6h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="work-folder-title">Notes</span></span>
+        <span class="work-folder-body">
+          <span class="work-folder-tags"><span class="tag">Product Design</span><span class="tag">Coming Soon</span></span>
+          <span class="work-folder-footer"><span class="work-folder-status">Select folder</span><span class="work-folder-number" aria-hidden="true">05 / 05</span></span>
+        </span>
+      </button>
+    </div>
+    <div class="work-previews">
+      <div class="work-panel" id="work-panel-cat" role="tabpanel" aria-labelledby="work-tab-cat">
+        <a class="work-preview-link" href="case-study-hydrated-cat.html" aria-label="View Hydrated Cat case study">
+          <div class="project-mockup">
+            <img src="images/hydratedcat/hydrated-cat-onboarding.png" alt="Hydrated Cat app home screen on an iPhone, with the cat character holding a cup" />
+          </div>
+          <span class="work-preview-cta">View Case Study <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
-      <div class="project-mockup">
-        <img src="images/hydrated-cat-mockup.jpg" alt="Hydrated Cat app screens on two iPhones" />
+      <div class="work-panel" id="work-panel-flux" role="tabpanel" aria-labelledby="work-tab-flux" hidden>
+        <a class="work-preview-link" href="case-study-flux.html" aria-label="View FLUX case study">
+          <div class="project-mockup">
+            <img src="images/flux/flux-onboarding.png" alt="FLUX app on an iPhone showing a Locked In flow state, next to the orange FLUX wristband" />
+          </div>
+          <span class="work-preview-cta">View Case Study <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <div class="work-panel" id="work-panel-brand" role="tabpanel" aria-labelledby="work-tab-brand" hidden>
+        <a class="work-preview-link" href="case-study-izakaya.html" aria-label="View The Public Izakaya case study">
+          <div class="project-mockup project-mockup--artwork">
+            <img src="images/izakaya/izakaya-onboarding.png" alt="The Public Izakaya happy hour menu on a tablet and the website on a laptop, on a red background" />
+          </div>
+          <span class="work-preview-cta">View Case Study <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <div class="work-panel" id="work-panel-fungolf" role="tabpanel" aria-labelledby="work-tab-fungolf" hidden>
+        <a class="work-preview-link" href="case-study-fungolf.html" aria-label="View FunGolf case study">
+          <div class="project-mockup project-mockup--artwork">
+            <img src="images/fungolf/fungolf-glasses-mockup-01.png" alt="FunGolf smart-glasses view of a fairway, tracking the ball flight and showing the distance" />
+          </div>
+          <span class="work-preview-cta">View Case Study <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <div class="work-panel" id="work-panel-noting" role="tabpanel" aria-labelledby="work-tab-noting" hidden>
+        <a class="work-preview-link" href="case-study-noting.html" aria-label="View Notes case study">
+          <div class="project-mockup">
+            <img src="images/noting/noting-home.png" alt="Notes app Home screen with Ask AI, search, categories and handwritten note cards" />
+          </div>
+          <span class="work-preview-cta">View Case Study <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
     </div>
-
-    <!-- 02 FLUX -->
-    <div class="project-item" data-observe>
-      <span class="project-badge">Project 02</span>
-      <div class="project-info">
-        <h2 class="project-title">FL<em>U</em>X</h2>
-        <div class="project-tags">
-          <span class="tag">AI Product Design</span>
-          <span class="tag">Figma Make</span>
-          <span class="tag">Hardware &amp; Software Design</span>
-          <span class="tag">Group Project</span>
-          <span class="tag">FigmaBuild 2026</span>
-        </div>
-        <p class="project-desc">A tracking application exploring human chronoception, helping users understand and manage their flow states through a companion wearable device.</p>
-        <div class="project-actions">
-          <a class="project-case" href="project-flux.html">View Case Study →</a>
-          <a class="project-link" href="https://www.figma.com/make/cokQrYV8cw9ipU6a2Bwdkp/FLUX?fullscreen=1&t=0nIg2CDEoVY6D0Rw-1&code-node-id=0-9" target="_blank" rel="noopener">Prototype ↗</a>
-        </div>
-      </div>
-      <div class="project-mockup project-mockup--pair">
-        <img src="images/flux-mockup-1.png" alt="FLUX home screen showing a flow state" />
-        <img src="images/flux-mockup-2.png" alt="FLUX weekly insights notification" />
-      </div>
-    </div>
-
   </div>
 </section>
 
 <!-- MORE WORK -->
-<section id="about">
-  <p class="section-label">More</p>
-  <h2 class="about-heading">My Other <em>Works</em></h2>
-  <p class="more-work-sub">Smaller explorations and side projects. More case studies coming soon.</p>
+<section id="playground">
+  <span class="section-anchor" id="about" aria-hidden="true"></span>
+  <p class="section-label">Playground</p>
+  <h2 class="about-heading">Play<em>ground</em></h2>
+  <p class="more-work-sub">Smaller explorations and side projects. Click a project to see what I did, the tools, and who it was for.</p>
 
   <div class="more-work-carousel">
     <div class="more-work-track" id="moreWorkTrack">
-      <div class="more-work-slide">
-        <span class="project-badge project-badge--top">Brand Design-Restaurant</span>
-        <div class="project-browser">
-          <div class="project-browser-bar">
-            <span class="v2-tdot red"></span><span class="v2-tdot yellow"></span><span class="v2-tdot green"></span>
-            <span class="project-browser-url">figma.com/thepublicizakaya</span>
-          </div>
-          <button class="more-work-preview-trigger" aria-label="Open The Public Izakaya brand design project" data-title="The Public Izakaya: Menu & Website" data-desc="Full brand identity for a Japanese izakaya restaurant, carried through to a designed menu and website, presented as one complete case study." data-img="images/izakaya-menu-website-preview.jpg" data-link1-href="projects/brand-design.html" data-link1-label="View Case Study →" data-link2-href="images/the-public-izakaya-presentation.pdf" data-link2-label="View Presentation ↗" data-video1-src="images/videos/brand-video.mp4" data-video1-poster="images/brand-video-poster.jpg" data-video1-label="Brand" data-video2-src="images/videos/menu-video.mp4" data-video2-poster="images/menu-video-poster.jpg" data-video2-label="Menu" data-proto-label="View Prototype" data-proto1-href="https://www.figma.com/proto/bmnJoVzsHYpat42B5F2Sgw/menu-and-website?node-id=134-341&viewport=313%2C244%2C0.2&t=itKRdasteR5itKLi-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=134%3A341&page-id=134%3A333" data-proto1-label="Menu ↗" data-proto2-href="https://www.figma.com/proto/bmnJoVzsHYpat42B5F2Sgw/menu-and-website?node-id=5-181&viewport=225%2C123%2C0.11&t=l8H6HVfUmU7j0y3M-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=5%3A181&page-id=5%3A166" data-proto2-label="Website ↗">
-            <video class="more-work-video" src="images/videos/brand-video-preview.mp4" poster="images/brand-video-preview-poster.jpg" preload="auto" autoplay muted loop playsinline aria-label="The Public Izakaya brand, menu and website preview"></video>
-            <span class="more-work-expand-icon" aria-hidden="true">⤢</span>
-          </button>
-        </div>
-      </div>
-            <div class="more-work-slide">
+      <div class="more-work-slide" id="pg-motion" data-title="Motion Graphic: Book Promotion" data-role="Motion designer" data-tools="Adobe After Effects" data-desc="A short motion graphic that promotes a book, built from illustrated scenes, animated type and timed transitions." data-goal="Turn a book’s mood and story into a short, shareable promo that makes people curious enough to pick it up." data-audience="Readers and book buyers scrolling social media.">
         <span class="project-badge project-badge--top">Motion Graphic: Book Promotion</span>
         <div class="project-browser" id="moreWorkBrowser">
           <div class="project-browser-bar">
@@ -156,12 +192,12 @@
             <span class="project-browser-url">alinaxie.design/motion-reel</span>
           </div>
           <button class="more-work-video-trigger" id="moreWorkVideoTrigger" aria-label="Open motion graphic video">
-            <video class="more-work-video" id="moreWorkVideo" src="images/flux-motion-reel.mp4" poster="images/flux-motion-poster.jpg" preload="metadata" muted loop playsinline aria-label="Motion graphic final project, made in Adobe After Effects"></video>
+            <video class="more-work-video" id="moreWorkVideo" src="videos/motion/flux-motion-reel-preview.mp4" data-full-src="videos/motion/flux-motion-reel.mp4" poster="images/motion/flux-motion-poster.jpg" preload="auto" autoplay muted loop playsinline aria-label="Motion graphic final project, made in Adobe After Effects"></video>
             <span class="more-work-play-icon" aria-hidden="true">▶</span>
           </button>
         </div>
       </div>
-      <div class="more-work-slide">
+      <div class="more-work-slide" id="pg-timeline" data-title="Timeline: The Evolution of Mass Media" data-role="Web designer" data-tools="Figma" data-desc="An interactive timeline website that walks through the history of mass media, from print to the digital age, one era at a time." data-goal="Make a long history easy to scan and explore, so each milestone is clear and connected to the next." data-audience="Students and curious readers learning about media history.">
         <span class="project-badge project-badge--top">Web Design - Mass Media History</span>
         <div class="project-browser" id="timelineBrowser">
           <div class="project-browser-bar">
@@ -169,13 +205,13 @@
             <span class="project-browser-url">figma.com/massmediatimeline</span>
           </div>
           <button class="more-work-video-trigger" id="timelineVideoTrigger" aria-label="Open Timeline website walkthrough video">
-            <video class="more-work-video" id="timelineVideo" src="images/videos/timeline.mp4" poster="images/timeline-video-poster.jpg" preload="metadata" muted loop playsinline aria-label="Timeline: The Evolution of Mass Media, website walkthrough"></video>
+            <video class="more-work-video" id="timelineVideo" src="videos/motion/timeline-preview.mp4" data-full-src="videos/motion/timeline.mp4" poster="images/motion/timeline-video-poster.jpg" preload="auto" autoplay muted loop playsinline aria-label="Timeline: The Evolution of Mass Media, website walkthrough"></video>
             <span class="more-work-play-icon" aria-hidden="true">▶</span>
           </button>
         </div>
       </div>
       
-      <div class="more-work-slide">
+      <div class="more-work-slide" id="pg-pawland" data-title="PawLand: Full-Stack E-commerce" data-role="Designer &amp; developer (front-end and back-end)" data-tools="HTML, CSS, JavaScript, back-end database" data-desc="PawLand is a full-stack online store with a product catalogue, live stock levels, a cart and an admin back end for managing products." data-goal="Design and build a store where shoppers can browse and buy easily, and the owner can keep stock up to date without touching code." data-audience="Online shoppers, plus the store owner who manages the catalogue.">
         <span class="project-badge project-badge--top">Coding-All Stock E-commercial Website</span>
         <div class="project-browser" id="backEndBrowser">
           <div class="project-browser-bar">
@@ -183,20 +219,20 @@
             <span class="project-browser-url">alinaxdesign.com/pawland</span>
           </div>
           <button class="more-work-video-trigger" id="backEndVideoTrigger" aria-label="Open PawLand back-end walkthrough video">
-            <video class="more-work-video" id="backEndVideo" src="images/videos/back-end-video.mp4" poster="images/back-end-video-poster.jpg" preload="metadata" muted loop playsinline aria-label="PawLand full-stack e-commerce walkthrough"></video>
+            <video class="more-work-video" id="backEndVideo" src="videos/motion/back-end-video-preview.mp4" data-full-src="videos/motion/back-end-video.mp4" poster="images/motion/back-end-video-poster.jpg" preload="auto" autoplay muted loop playsinline aria-label="PawLand full-stack e-commerce walkthrough"></video>
             <span class="more-work-play-icon" aria-hidden="true">▶</span>
           </button>
         </div>
       </div>
-      <div class="more-work-slide">
+      <div class="more-work-slide" id="pg-museum" data-title="Asian Art Museum" data-role="UI/UX designer &amp; developer" data-tools="Figma, HTML, CSS, JavaScript" data-desc="A museum website for the Asian Art Museum with exhibition listings, artist profiles and a clean editorial look, with teal typography as its signature." data-goal="Help visitors find what is on and plan a visit, while letting the artworks lead the page." data-audience="Museum visitors, art lovers and students planning a visit.">
         <span class="project-badge project-badge--top">Web Design</span>
         <div class="project-browser">
           <div class="project-browser-bar">
             <span class="v2-tdot red"></span><span class="v2-tdot yellow"></span><span class="v2-tdot green"></span>
             <span class="project-browser-url">alinaxdesign.com/asianartmuseum</span>
           </div>
-          <button class="more-work-preview-trigger" aria-label="Open Asian Art Museum project" data-title="Asian Art Museum" data-desc="A fully realized museum website designed for the Asian Art Museum, featuring exhibition listings, artist profiles, and a clean editorial visual language with teal typography as a signature element." data-img="images/home.png" data-link1-href="https://alinaxdesign.com/aau/ixd601/final/finalproject/" data-link1-label="Live Site ↗">
-            <img class="more-work-preview-img more-work-preview-img--drift" src="images/home.png" alt="Asian Art Museum Website" />
+          <button class="more-work-preview-trigger" aria-label="Open Asian Art Museum project" data-title="Asian Art Museum" data-img="images/home/home.png" data-link1-href="https://alinaxdesign.com/aau/ixd601/final/finalproject/" data-link1-label="Live Site ↗">
+            <img class="more-work-preview-img more-work-preview-img--drift" src="images/home/home.png" alt="Asian Art Museum Website" />
             <span class="more-work-expand-icon" aria-hidden="true">⤢</span>
           </button>
         </div>
@@ -209,68 +245,47 @@
       <button class="more-work-dot" aria-label="Go to slide 2"></button>
       <button class="more-work-dot" aria-label="Go to slide 3"></button>
       <button class="more-work-dot" aria-label="Go to slide 4"></button>
-      <button class="more-work-dot" aria-label="Go to slide 5"></button>
     </div>
   </div>
 </section>
 
-<!-- MOMENTS MARQUEE -->
-<section class="info-marquee-section" id="moments">
-  <p class="section-label">Moments</p>
-  <div class="info-marquee">
-    <div class="info-marquee-track">
-      <div class="info-card">
-        <div class="info-card-inner"><img src="images/info/info-1.png" alt="Painting on an easel, palette in hand" /></div>
+
+<!-- INFO -->
+<section class="home-info" id="info" aria-labelledby="home-info-title">
+  <p class="section-label">Info</p>
+  <div class="home-info-grid">
+    <div class="home-info-content">
+      <h2 class="home-info-title" id="home-info-title">Who am I?</h2>
+      <p class="info-eyebrow">My journey starts from....</p>
+      <ul class="info-journey">
+        <li>BFA Communication Design <em>#China</em></li>
+        <li>MFA Fine Art <em>#Italy</em></li>
+        <li>Product Designer <em>[Home Decor]</em></li>
+      </ul>
+      <p class="info-journey-current">MA UI/UX Interaction Design at AAU</p>
+      <p class="info-journey-years">Expected graduation: May 2027</p>
+      <div class="home-info-actions">
+        <a class="download-btn" href="files/Wenqian_Xie_Resume.pdf" download>Download resume ↓</a>
       </div>
-      <div class="info-card">
-        <div class="info-card-inner"><img src="images/info/info-2.png" alt="Visiting an art gallery exhibition" /></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-inner"><img src="images/info/info-3.png" alt="Resting at the studio with a plush cushion" /></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-inner"><img src="images/info/info-4.png" alt="Close-up of tufted textile craft work" /></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-inner"><video src="images/info/info-5.mp4" autoplay loop muted playsinline aria-label="Video moment 1"></video></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-inner"><video src="images/info/info-6.mp4" autoplay loop muted playsinline aria-label="Video moment 2"></video></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-inner"><video src="images/info/info-7.mp4" autoplay loop muted playsinline aria-label="Video moment 3"></video></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-inner"><video src="images/info/info-8.mp4" autoplay loop muted playsinline aria-label="Video moment 4"></video></div>
-      </div>
-      <!-- duplicated for seamless loop -->
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><img src="images/info/info-1.png" alt="" /></div>
-      </div>
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><img src="images/info/info-2.png" alt="" /></div>
-      </div>
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><img src="images/info/info-3.png" alt="" /></div>
-      </div>
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><img src="images/info/info-4.png" alt="" /></div>
-      </div>
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><video src="images/info/info-5.mp4" autoplay loop muted playsinline></video></div>
-      </div>
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><video src="images/info/info-6.mp4" autoplay loop muted playsinline></video></div>
-      </div>
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><video src="images/info/info-7.mp4" autoplay loop muted playsinline></video></div>
-      </div>
-      <div class="info-card" aria-hidden="true">
-        <div class="info-card-inner"><video src="images/info/info-8.mp4" autoplay loop muted playsinline></video></div>
+    </div>
+    <div class="home-info-media">
+      <div class="home-info-carousel" role="region" aria-roledescription="carousel" aria-label="Life and creative moments">
+        <div class="home-info-photos" tabindex="0" aria-label="Photos. Use the left and right arrow keys to browse.">
+          <figure class="home-info-photo" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="images/info/info-1.png" alt="Portrait painting on an easel beside a palette of oil paints" loading="lazy" /></figure>
+          <figure class="home-info-photo" role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="images/info/info-2.png" alt="Visitors gathered at a gallery exhibition" loading="lazy" /></figure>
+          <figure class="home-info-photo" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="images/info/info-3.png" alt="Alina in a studio holding a fish-shaped cushion" loading="lazy" /></figure>
+          <figure class="home-info-photo" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="images/info/info-4.png" alt="Detail of a colorful tufted textile artwork" loading="lazy" /></figure>
+        </div>
+        <div class="home-info-photo-controls">
+          <button type="button" class="home-info-play" aria-pressed="false" aria-label="Pause slideshow"><span class="home-info-play-icon" aria-hidden="true"></span></button>
+          <button type="button" class="home-info-prev" aria-label="Previous photos" disabled><span aria-hidden="true">←</span></button>
+          <button type="button" class="home-info-next" aria-label="Next photos"><span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
 
 <!-- CONTACT -->
 <section id="contact">
@@ -289,13 +304,13 @@
       <span class="signature-letter">a</span><span class="signature-letter">l</span><span class="signature-letter">i</span><span class="signature-letter">n</span><span class="signature-letter">a</span><span class="signature-letter signature-space"> </span><span class="signature-letter">x</span><span class="signature-letter">i</span><span class="signature-letter">e</span>
     </h2>
     <a class="signature-email" id="signatureEmail" href="mailto:wxie8@art.edu">wxie8@art.edu</a>
-    <a class="signature-resume" id="signatureResume" href="resume.html">resume &gt;</a>
   </div>
 </section>
 
 <div class="video-lightbox-backdrop" id="videoLightboxBackdrop"></div>
 <div class="video-lightbox" id="videoLightbox">
   <div class="video-lightbox-cta project-lightbox-links" id="videoLightboxCta"></div>
+  <div class="project-details" id="videoLightboxDetails"></div>
 </div>
 
 <div class="project-lightbox-backdrop" id="projectLightboxBackdrop"></div>
@@ -305,7 +320,7 @@
   <div class="project-lightbox-videos" id="projectLightboxVideos"></div>
   <div class="project-lightbox-body">
     <h3 class="project-lightbox-title"></h3>
-    <p class="project-lightbox-desc"></p>
+    <div class="project-details" id="projectLightboxDetails"></div>
     <div class="project-lightbox-links"></div>
     <div class="project-lightbox-section" id="projectLightboxSection"></div>
   </div>
@@ -316,8 +331,11 @@
   <p>Product Designer in Bay Area</p>
 </footer>
 
-<script src="js/index.js"></script>
+<script src="js/index.js?v=playground-2"></script>
+<script src="js/home-info.js?v=3"></script>
+<script src="js/work-folders.js?v=4"></script>
 <script src="js/cursor.js"></script>
-<script src="js/fit-headings.js"></script>
+<script src="js/fit-headings.js?v=2"></script>
+<script src="js/site-nav.js?v=1" defer></script>
 </body>
 </html>

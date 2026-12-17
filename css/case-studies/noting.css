@@ -1,0 +1,12 @@
+/* ============================================================
+   CASE STUDY: NOTING
+
+   ============================================================ */
+
+
+.nm-finals-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 24px; }
+.nm-finals-grid figure { margin:0; }
+.nm-finals-grid img { width:100%; height:auto; display:block; border-radius:28px; box-shadow:0 0 0 1px var(--line); }
+.nm-finals-grid h3 { margin:14px 0 4px; font-size:18px; }
+.nm-finals-grid p { margin:0; color:var(--muted); font-size:15px; line-height:1.6; }
+@media(max-width:900px){ .nm-finals-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }

@@ -1,0 +1,33 @@
+/* ============================================================
+   CASE STUDY: HYDRATED CAT
+
+   ============================================================ */
+
+/* Four prototype recordings, with one playing at a time. */
+.hc-finals .ds-section-head { margin-bottom:40px; }
+
+/* Give every recording the same stage without clipping the phone frame. */
+.hc-final-media {
+  position:relative;
+  aspect-ratio:720 / 1538;
+  background:#fff;
+  transition:opacity .3s ease;
+}
+
+.hc-final-cover {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#fff;
+  pointer-events:none;
+  display:none;
+}
+
+.hc-finals-grid.is-ready .hc-final-item:not(.is-active) .hc-final-cover { display:block; }
+
+@media (prefers-reduced-motion:reduce) {
+  .hc-final-media { transition:none; }
+}
+

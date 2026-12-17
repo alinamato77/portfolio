@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Design System | Alina Xie</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="The colour, type, grid, spacing, shape and components the Alina Xie portfolio is built from.">
+  <link rel="stylesheet" href="css/styleguide.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/shared.css?v=20261216">
+  <link rel="stylesheet" href="css/pages/info.css?v=20261216">
+  <link rel="stylesheet" href="css/pages/home.css?v=20261216">
+  <link rel="stylesheet" href="css/pages/design-system.css?v=20261216">
+</head>
+<body class="sys-page">
+<div class="cursor" id="cursor"></div>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <ul class="nav-links">
+    <li class="nav-group" data-nav-group="work">
+      <a href="index.html#work" class="nav-link">Work</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Work projects">
+          <li><a href="case-study-hydrated-cat.html" class="nav-sub-link">Hydrated Cat</a></li>
+          <li><a href="case-study-flux.html" class="nav-sub-link">FLUX</a></li>
+          <li><a href="case-study-izakaya.html" class="nav-sub-link">The Public Izakaya</a></li>
+          <li><a href="case-study-fungolf.html" class="nav-sub-link">FunGolf</a></li>
+          <li><a href="case-study-noting.html" class="nav-sub-link">Notes</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-group" data-nav-group="playground">
+      <a href="index.html#playground" class="nav-link">Playground</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Playground projects">
+          <li><a href="index.html#pg-motion" class="nav-sub-link">Motion Graphic</a></li>
+          <li><a href="index.html#pg-timeline" class="nav-sub-link">Mass Media Timeline</a></li>
+          <li><a href="index.html#pg-pawland" class="nav-sub-link">PawLand</a></li>
+          <li><a href="index.html#pg-museum" class="nav-sub-link">Asian Art Museum</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="index.html" class="nav-link nav-alina vt323-regular">Alina</a></li>
+    <li><a href="index.html#info" class="nav-link">Info</a></li>
+    <li><a href="index.html#contact" class="nav-link nav-hi">[say hi]</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- ======================= HEADER ======================= -->
+  <header class="sys-header grid-12">
+    <h1 class="sys-title t-display">Design system</h1>
+    <div class="span-6 md-span-5">
+      <p class="t-lead sys-intro">The parts this portfolio is built from: one blue on white and grey, pixel headings over a quiet sans, a 12-column grid, and boxes with stepped corners that float over a flat shadow.</p>
+      <p class="sys-files">Colours, fonts and components: <code>css/styleguide.css</code><br>Type scale, spacing and grid: <code>css/design-system.css</code></p>
+    </div>
+    <nav class="span-4 start-9 md-span-3 md-start-6" aria-label="On this page">
+      <ul class="sys-toc">
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#grid">Grid</a></li>
+        <li><a href="#spacing">Spacing</a></li>
+        <li><a href="#shape">Shape</a></li>
+        <li><a href="#components">Components</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======================= COLOUR ======================= -->
+  <section class="sys-section grid-12" id="colour">
+    <div class="sys-head span-3">
+      <h2 class="t-h2">Colour</h2>
+      <p>Blue is the only accent. Everything else is ink, white and grey.</p>
+    </div>
+    <div class="sys-body span-9">
+      <div>
+        <h3 class="sys-sub">Blue</h3>
+        <div class="sys-swatches">
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#2B58D5" data-copy="#2B58D5" aria-label="Copy #2B58D5"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Blue</dt><dd><code>--blue</code> #2B58D5</dd><dd>Links, buttons, active states. <strong>6.1:1</strong> on white</dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#1B3C9E" data-copy="#1B3C9E" aria-label="Copy #1B3C9E"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Blue deep</dt><dd><code>--blue-deep</code> #1B3C9E</dd><dd>Hover, text on blue tints. <strong>9.6:1</strong></dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#8FAAF5" data-copy="#8FAAF5" aria-label="Copy #8FAAF5"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Blue light</dt><dd><code>--blue-light</code> #8FAAF5</dd><dd>Blue on black only. <strong>8.3:1</strong> on ink</dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#DCE6FF" data-copy="#DCE6FF" aria-label="Copy #DCE6FF"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Blue tint</dt><dd><code>--accent-pink-bg</code> #DCE6FF</dd><dd>Selected folder, tags, hero card</dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#BFD0FA" data-copy="#BFD0FA" aria-label="Copy #BFD0FA"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Blue tint 2</dt><dd><code>--accent-blue-bg</code> #BFD0FA</dd><dd>Tags, data bars</dd></dl></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="sys-sub">Ink and greys</h3>
+        <div class="sys-swatches">
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#111111" data-copy="#111111" aria-label="Copy #111111"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Ink</dt><dd><code>--ink</code> #111111</dd><dd>Headings, dark bands. <strong>18.9:1</strong></dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#55555A" data-copy="#55555A" aria-label="Copy #55555A"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Muted</dt><dd><code>--muted</code> #55555A</dd><dd>Body copy. <strong>7.4:1</strong></dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#6B6B70" data-copy="#6B6B70" aria-label="Copy #6B6B70"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Muted 2</dt><dd><code>--muted-2</code> #6B6B70</dd><dd>5.3:1. Secondary text, meta and captions</dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#C3C8D0" data-copy="#C3C8D0" aria-label="Copy #C3C8D0"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Grey 300</dt><dd><code>--grey-300</code> #C3C8D0</dd><dd>Dashed guides, disabled</dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#E2E5E9" data-copy="#E2E5E9" aria-label="Copy #E2E5E9"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Grey 200</dt><dd><code>--grey-200</code> #E2E5E9</dd><dd>Nested panels, nav rule</dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip" style="--c:#F1F2F4" data-copy="#F1F2F4" aria-label="Copy #F1F2F4"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>Grey 100</dt><dd><code>--grey-100</code> #F1F2F4</dd><dd>Card fill</dd></dl></div>
+          <div class="sys-swatch"><button type="button" class="sys-swatch-chip is-light" style="--c:#FFFFFF" data-copy="#FFFFFF" aria-label="Copy #FFFFFF"><span class="sys-copied" aria-hidden="true">Copied</span></button><dl><dt>White</dt><dd><code>--bg</code> #FFFFFF</dd><dd>Page, work cards</dd></dl></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="sys-sub">Text pairings</h3>
+        <div class="sys-table-wrap">
+          <table class="sys-table">
+            <thead><tr><th>Text</th><th>On</th><th>Contrast</th><th>Use for</th></tr></thead>
+            <tbody>
+              <tr><td>Ink</td><td>White, grey 100</td><td class="sys-pass">18.9 · 16.9</td><td>Anything</td></tr>
+              <tr><td>Muted</td><td>White, grey 100</td><td class="sys-pass">7.4 · 6.6</td><td>Body copy</td></tr>
+              <tr><td>Blue</td><td>White, blue tint</td><td class="sys-pass">6.1 · 4.9</td><td>Links, tags</td></tr>
+              <tr><td>White</td><td>Blue, ink</td><td class="sys-pass">6.1 · 18.9</td><td>Buttons, dark bands</td></tr>
+              <tr><td>Muted 2</td><td>White</td><td class="sys-limit">3.4</td><td>18px+ text, icons, dividers. Not body copy</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TYPE ======================= -->
+  <section class="sys-section grid-12" id="type">
+    <div class="sys-head span-3">
+      <h2 class="t-h2">Type</h2>
+      <p>Pixel type for headings, a soft humanist sans for reading.</p>
+    </div>
+    <div class="sys-body span-9">
+      <div class="sys-faces">
+        <div class="sys-face ds-card">
+          <span class="sys-face-aa" style="font-family:var(--display)">Aa</span>
+          <span class="sys-face-name">Geist Pixel</span>
+          <p><code>--display</code> · every heading, card title and big number. Regular weight only.</p>
+        </div>
+        <div class="sys-face ds-card">
+          <span class="sys-face-aa" style="font-family:var(--sans)">Aa</span>
+          <span class="sys-face-name">Cantarell</span>
+          <p><code>--sans</code> · paragraphs, captions, labels, buttons. Regular and bold.</p>
+        </div>
+        <div class="sys-face ds-card">
+          <span class="sys-face-aa" style="font-family:'Satoshi',sans-serif;font-weight:500">Aa</span>
+          <span class="sys-face-name">Satoshi</span>
+          <p>Navigation links only, at 500.</p>
+        </div>
+        <div class="sys-face ds-card">
+          <span class="sys-face-aa" style="font-family:'VT323',monospace">Aa</span>
+          <span class="sys-face-name">VT323</span>
+          <p>The Alina wordmark and the hero terminal. Nowhere else.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sys-sub">Scale</h3>
+        <div class="sys-scale">
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-display</b><span>120 · 96 · 72 · 52 / 0.92</span></div><p class="t-display t-wrap">Alina Xie</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-h1</b><span>88 · 72 · 56 · 40 / 0.98</span></div><p class="t-h1 t-wrap">Selected work</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-h2</b><span>44 · 40 · 34 · 28 / 1.12</span></div><p class="t-h2 t-wrap">Good design makes things feel better</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-h3</b><span>30 · 28 · 26 · 22 / 1.2</span></div><p class="t-h3">Research insights</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-h4</b><span>22 · 22 · 20 · 18 / 1.25</span></div><p class="t-h4">Hydrated Cat</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-h5</b><span>18 · 18 · 17 · 16 / 1.3</span></div><p class="t-h5">Persona: Maya, 24</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-lead</b><span>18 · 18 · 17 · 16 / 1.65</span></div><p class="t-lead">A water tracker where a small cat reminds you to drink, and gets happier as you do.</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-read</b><span>15 · 14 on phones / 1.75 · 64ch</span></div><p class="t-read">Case study paragraphs. Long enough to read comfortably, never wider than about 64 characters, so the eye finds the next line without searching.</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-body</b><span>13 / 1.65</span></div><p class="t-body">Default size on body. Card descriptions, panels, interface text.</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-small</b><span>12 / 1.55</span></div><p class="t-small">Captions under images, meta values, footnotes.</p></div>
+          <div class="sys-scale-row"><div class="sys-scale-meta"><b>.t-label</b><span>11 / 1.2 · +0.14em</span></div><p class="t-label">Role</p></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sys-sub">Running text</h3>
+        <div class="t-prose sys-prose">
+          <h2>Writing a case study section</h2>
+          <p>Start with what you found, then what you changed. Keep each paragraph to one idea, three or four sentences long, so a reader skimming the page still follows the story.</p>
+          <ul>
+            <li>Lists get a small blue square instead of a bullet.</li>
+            <li><strong>Bold</strong> marks the one phrase a skimmer should catch.</li>
+          </ul>
+          <blockquote>Quotes from interviews sit in pixel type, set off by a blue rule.</blockquote>
+          <p>Wrap a section in <code>.t-prose</code> and plain headings, paragraphs, lists and quotes take these sizes and this spacing.</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="sys-sub">Rules</h3>
+        <ul class="sys-rules">
+          <li><strong>Headings stay on one line.</strong> <code>js/fit-headings.js</code> shrinks h1–h3 to fit their column. Add <code>.t-wrap</code> where a heading should wrap instead.</li>
+          <li><strong>One weight for pixel type.</strong> Geist Pixel is never bolded or italicised; size and colour carry the hierarchy.</li>
+          <li><strong>Sizes are fixed, not fluid.</strong> Each step has one size per screen width, so text never shifts while a window is dragged.</li>
+          <li><strong>Geist Pixel from 16px up.</strong> Below that its pixels blur together; use Cantarell.</li>
+          <li><strong>Uppercase is for labels only:</strong> meta labels, tags and small buttons, never below 11px, always with added tracking.</li>
+          <li><strong>Left aligned.</strong> Centre only single short lines, like the hero headline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= GRID ======================= -->
+  <section class="sys-section grid-12" id="grid">
+    <div class="sys-head span-3">
+      <h2 class="t-h2">Grid</h2>
+      <p>Fixed columns. The layout snaps between set widths and holds still while you drag the window in between.</p>
+    </div>
+    <div class="sys-body span-9">
+      <div>
+        <div class="grid-12 grid-12--flush sys-cols" aria-hidden="true">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+        </div>
+      </div>
+      <div class="sys-table-wrap">
+        <table class="sys-table">
+          <thead><tr><th>Window</th><th>Columns</th><th>Column</th><th>Gutter</th><th>Total width</th></tr></thead>
+          <tbody>
+            <tr><td>1440px and up</td><td>12</td><td>76</td><td>24</td><td>1176</td></tr>
+            <tr><td>1200–1439px</td><td>12</td><td>56</td><td>24</td><td>936</td></tr>
+            <tr><td>768–1199px</td><td>8</td><td>64</td><td>20</td><td>652</td></tr>
+            <tr><td>Under 768px</td><td>4</td><td>fits</td><td>16</td><td>phone width</td></tr>
+          </tbody>
+        </table>
+        <p class="sys-now" id="sysGridNow" aria-live="polite"></p>
+        <p class="sys-note" style="margin-top:var(--sp-4)">From 901px the navigation is a 168px rail on the left; each width leaves room for it, and the grid centres in the space beside it.</p>
+        <p class="sys-note" style="margin-top:var(--sp-3)">Every page uses this column. Sections pad themselves to <code>--frame-pad</code>, so backgrounds still run edge to edge while content holds the tier width. Sizes that used to follow the window are written <code>clamp(a, N * var(--vw), b)</code>; <code>--vw</code> is 14.4px, 11.5px or 8px per tier and a real 1vw on phones.</p>
+      </div>
+      <div>
+        <h3 class="sys-sub">Common layouts</h3>
+        <div class="sys-layouts">
+          <div class="grid-12 grid-12--flush sys-layout"><span class="span-12">12 · full-width image</span></div>
+          <div class="grid-12 grid-12--flush sys-layout"><span class="span-3 md-span-8 is-key">3 · heading</span><span class="span-9 md-span-8">9 · content (this page)</span></div>
+          <div class="grid-12 grid-12--flush sys-layout"><span class="span-6 md-span-4">6 · copy</span><span class="span-6 md-span-4">6 · image</span></div>
+          <div class="grid-12 grid-12--flush sys-layout"><span class="span-4">4 · card</span><span class="span-4">4 · card</span><span class="span-4 md-span-8">4 · card</span></div>
+          <div class="grid-12 grid-12--flush sys-layout"><span class="span-6 md-span-5">6 · image</span><span class="span-5 start-8 md-span-3">5 · notes, offset</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="sys-sub">Usage</h3>
+        <p class="sys-note">Set the width for each screen size. Anything 3 columns or wider goes full width on phones unless you give it an <code>sm-span</code>.</p>
+<code class="sys-code">&lt;section class="grid-12"&gt;
+  &lt;h2 class="span-3 md-span-8"&gt;Research&lt;/h2&gt;
+  &lt;div class="span-9 md-span-8"&gt;…&lt;/div&gt;
+  &lt;img class="span-5 start-8 md-span-4 sm-span-4"&gt;
+&lt;/section&gt;</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SPACING ======================= -->
+  <section class="sys-section grid-12" id="spacing">
+    <div class="sys-head span-3">
+      <h2 class="t-h2">Spacing</h2>
+      <p>An 8px scale with a 4px half step. Sections sit 140px apart, stepping down to 80px on phones.</p>
+    </div>
+    <div class="sys-body span-9">
+      <div class="sys-space">
+        <b>--sp-1</b><span>4</span><i style="--w:4px"></i>
+        <b>--sp-2</b><span>8</span><i style="--w:8px"></i>
+        <b>--sp-3</b><span>12</span><i style="--w:12px"></i>
+        <b>--sp-4</b><span>16</span><i style="--w:16px"></i>
+        <b>--sp-5</b><span>24</span><i style="--w:24px"></i>
+        <b>--sp-6</b><span>32</span><i style="--w:32px"></i>
+        <b>--sp-7</b><span>48</span><i style="--w:48px"></i>
+        <b>--sp-8</b><span>64</span><i style="--w:64px"></i>
+        <b>--sp-9</b><span>96</span><i style="--w:96px"></i>
+        <b>--sp-10</b><span>140</span><i style="--w:140px"></i>
+      </div>
+      <div class="sys-table-wrap">
+        <table class="sys-table">
+          <thead><tr><th>Between</th><th>Token</th></tr></thead>
+          <tbody>
+            <tr><td>Label and value, tag and tag</td><td><code>--sp-2</code></td></tr>
+            <tr><td>Heading and its paragraph</td><td><code>--sp-4</code></td></tr>
+            <tr><td>Cards in a row, grid gutter</td><td><code>--sp-5</code></td></tr>
+            <tr><td>Padding inside a card</td><td><code>--sp-6</code></td></tr>
+            <tr><td>Groups within a section</td><td><code>--sp-8</code></td></tr>
+            <tr><td>Section to section</td><td><code>--sp-section</code> (140 · 120 · 96 · 80)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SHAPE ======================= -->
+  <section class="sys-section grid-12" id="shape">
+    <div class="sys-head span-3">
+      <h2 class="t-h2">Shape</h2>
+      <p>Interface boxes have stepped pixel corners. Photos and devices keep their real round corners.</p>
+    </div>
+    <div class="sys-body span-9">
+      <div>
+        <h3 class="sys-sub">The voxel box</h3>
+        <div class="sys-states" role="group" aria-label="Card state">
+          <button type="button" class="sys-state" data-float="rest" aria-pressed="true">At rest</button>
+          <button type="button" class="sys-state" data-float="hover" aria-pressed="false">On hover</button>
+        </div>
+        <div class="sys-anat" id="sysAnat" aria-hidden="true">
+          <div class="sys-anat-box ds-card">Card</div>
+          <div class="sys-mark sys-mark--px"><span><code>--px</code> corner step</span></div>
+          <div class="sys-mark sys-mark--float"><span><code>--float</code> gap <b class="sys-float-val">8px</b></span></div>
+          <div class="sys-mark sys-mark--shade"><span><code>--shade</code> shadow</span></div>
+          <div class="sys-mark sys-mark--inset"><span><code>--inset</code></span></div>
+        </div>
+        <p class="sys-note">Each box is a solid fill with four one-step shadows that cut the corners, a gap in the page colour, then a flat strip of shadow pulled in from the sides. No borders, no blur. Drawn here at three times card size.</p>
+        <div class="sys-table-wrap" style="margin-top:var(--sp-5)">
+          <table class="sys-table">
+            <thead><tr><th>Size</th><th>px</th><th>float</th><th>shade</th><th>inset</th><th>Used on</th></tr></thead>
+            <tbody>
+              <tr><td>Large</td><td>8</td><td>10</td><td>10</td><td>8</td><td>Case study hero, showcase rows</td></tr>
+              <tr><td>Card</td><td>6</td><td>8</td><td>10</td><td>6</td><td>Cards, panels, lightboxes</td></tr>
+              <tr><td>Button</td><td>3</td><td>5</td><td>5</td><td>3</td><td>Buttons. Hover raises float to 9, press drops it to 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="sys-sub">Notches</h3>
+        <div class="sys-notches">
+          <div class="sys-notch"><i style="clip-path:var(--notch-3)"></i><p><b>--notch-3</b>Tags, pills, small labels</p></div>
+          <div class="sys-notch"><i style="clip-path:var(--notch-4)"></i><p><b>--notch-4</b>Close buttons, small controls</p></div>
+          <div class="sys-notch"><i style="clip-path:var(--notch-6)"></i><p><b>--notch-6</b>Avatars, icon tiles</p></div>
+          <div class="sys-notch"><i style="clip-path:var(--notch-8)"></i><p><b>--notch-8</b>Nested panels, folders</p></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="sys-sub">Real radii</h3>
+        <div class="sys-radii">
+          <div class="sys-radius"><i style="border-radius:var(--radius-card)"></i><p><b>--radius-card 36</b>White 4:3 work card</p></div>
+          <div class="sys-radius"><i style="border-radius:var(--radius-phone)"></i><p><b>--radius-phone 34</b>Phone frames</p></div>
+          <div class="sys-radius"><i style="border-radius:var(--radius-pill)"></i><p><b>--radius-pill</b>Nav underline only</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= COMPONENTS ======================= -->
+  <section class="sys-section grid-12" id="components">
+    <div class="sys-head span-3">
+      <h2 class="t-h2">Components</h2>
+      <p>Live, using the same classes as the rest of the site.</p>
+    </div>
+    <div class="sys-body span-9">
+      <div class="sys-specs">
+
+        <div class="sys-spec">
+          <div class="sys-stage">
+            <a class="download-btn" href="resume.html">Download résumé</a>
+          </div>
+          <h3>Primary button</h3>
+          <p><code>.download-btn</code> · black voxel button on light surfaces. Turns blue on hover.</p>
+        </div>
+
+        <div class="sys-spec">
+          <div class="sys-stage sys-stage--dark">
+            <a class="cta-btn" href="index.html#contact">Get in touch</a>
+          </div>
+          <h3>Button on dark</h3>
+          <p><code>.cta-btn</code> · blue voxel button for black bands. Its gap is drawn in ink.</p>
+        </div>
+
+        <div class="sys-spec">
+          <div class="sys-stage">
+            <a class="project-link" href="case-study-flux.html">Live site ↗</a>
+            <a class="project-case" href="case-study-flux.html">Case study</a>
+          </div>
+          <h3>Text links</h3>
+          <p><code>.project-link</code> for actions, <code>.project-case</code> for quieter underlined links.</p>
+        </div>
+
+        <div class="sys-spec">
+          <div class="sys-stage">
+            <div class="project-tags" style="margin:0">
+              <span class="tag">UX Research</span><span class="tag">UI Design</span><span class="tag">Prototyping</span><span class="tag">Branding</span>
+            </div>
+          </div>
+          <h3>Tags</h3>
+          <p><code>.tag</code> · cycles through four grey and blue tints by position. Keep to four or fewer per project.</p>
+        </div>
+
+        <div class="sys-spec sys-spec--wide">
+          <div class="sys-stage">
+            <div class="sys-workcard">
+              <div class="work-previews">
+                <div class="work-panel">
+                  <a class="work-preview-link" href="case-study-izakaya.html" aria-label="View The Public Izakaya case study">
+                    <div class="project-mockup">
+                      <img src="images/izakaya/izakaya-onboarding.png" alt="The Public Izakaya rebrand: logo, menu and signage" />
+                    </div>
+                    <span class="work-preview-cta">View Case Study <span aria-hidden="true">↗</span></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Work card</h3>
+          <p><code>.work-preview-link</code> · white 4:3 card with 36px corners, image centred and contained, notched call to action in the corner.</p>
+        </div>
+
+        <div class="sys-spec">
+          <div class="sys-stage">
+            <div class="sys-card ds-card">
+              <h4>Onboarding</h4>
+              <p>Grey 100 fill, card-size voxel shadow, 32px padding.</p>
+            </div>
+          </div>
+          <h3>Card</h3>
+          <p><code>.ds-card</code> · the base box for panels, insights and steps.</p>
+        </div>
+
+        <div class="sys-spec">
+          <div class="sys-stage sys-stage--col">
+            <div class="proj-meta-row"><span class="meta-label">Role</span><span class="meta-val">Product designer</span></div>
+            <div class="proj-meta-row"><span class="meta-label">Timeline</span><span class="meta-val">10 weeks</span></div>
+          </div>
+          <h3>Meta row</h3>
+          <p><code>.proj-meta-row</code> · label over value, hairline above. For project facts.</p>
+        </div>
+
+        <div class="sys-spec">
+          <div class="sys-stage">
+            <p class="section-label">Selected Work</p>
+          </div>
+          <h3>Section label</h3>
+          <p><code>.section-label</code> · small tracked label with a short rule. Once per homepage section, not above every heading.</p>
+        </div>
+
+        <div class="sys-spec">
+          <div class="sys-stage sys-stage--col">
+            <div class="project-nav">
+              <a href="case-study-hydrated-cat.html" class="proj-nav-link"><span>← Previous</span><span class="nav-proj-title">Hydrated Cat</span></a>
+              <a href="case-study-izakaya.html" class="proj-nav-link" style="text-align:right"><span>Next →</span><span class="nav-proj-title">Izakaya</span></a>
+            </div>
+          </div>
+          <h3>Project navigation</h3>
+          <p><code>.project-nav</code> · closes every case study.</p>
+        </div>
+
+        <div class="sys-spec sys-spec--wide">
+          <div class="sys-stage sys-stage--col">
+            <div class="ds-list">
+              <div class="ds-list-item"><span class="ds-list-num">01</span><p class="ds-list-lead">Interview</p><p class="ds-list-desc">Talk to five people who forget to drink water.</p></div>
+              <div class="ds-list-item"><span class="ds-list-num">02</span><p class="ds-list-lead">Prototype</p><p class="ds-list-desc">Test the reminder flow before drawing the cat.</p></div>
+            </div>
+          </div>
+          <h3>Numbered list</h3>
+          <p><code>.ds-list-item</code> · only for real sequences such as process steps or next steps. Unordered points use plain paragraphs.</p>
+        </div>
+
+        <div class="sys-spec sys-spec--wide">
+          <div class="sys-table-wrap">
+            <table class="sys-table">
+              <thead><tr><th>Cursor</th><th>Shows over</th></tr></thead>
+              <tbody>
+                <tr><td>Blue square</td><td>Everything by default</td></tr>
+                <tr><td>Pixel hand</td><td>Links and buttons</td></tr>
+                <tr><td>VIEW / OPEN / DRAG / FLIP</td><td>Project cards, previews, the carousel, the persona card</td></tr>
+                <tr><td>Hidden</td><td>Embedded iframes, and touch screens</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Cursor</h3>
+          <p><code>js/cursor.js</code> · add a row to its rule list when a new component needs its own state.</p>
+        </div>
+
+        <div class="sys-spec sys-spec--wide">
+          <div class="sys-table-wrap">
+            <table class="sys-table">
+              <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+              <tbody>
+                <tr><td><code>--ease</code></td><td>cubic-bezier(.22, 1, .36, 1)</td><td>Every transition</td></tr>
+                <tr><td><code>--transition</code></td><td>0.4s</td><td>Colour and underline changes</td></tr>
+                <tr><td>Button lift</td><td>0.2s</td><td>Hover rises, press sinks</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Motion</h3>
+          <p>Motion answers the visitor: hover, press, open. Respect reduced motion on anything that loops.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Alina Xie</p>
+  <p>Product Designer in Bay Area</p>
+</footer>
+
+<div class="sys-overlay" id="sysOverlay" aria-hidden="true">
+  <div class="grid-12"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+<p class="sys-sr" id="sysLive" aria-live="polite"></p>
+<button class="sys-grid-toggle" id="sysGridToggle" type="button" aria-pressed="false">Show grid</button>
+
+<script>
+  (function () {
+    var btn = document.getElementById('sysGridToggle');
+    var overlay = document.getElementById('sysOverlay');
+    btn.addEventListener('click', function () {
+      var on = overlay.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Hide grid' : 'Show grid';
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var live = document.getElementById('sysLive');
+
+    // Click a swatch to copy its hex
+    function copy(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } finally { t.remove(); }
+      return Promise.resolve();
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      var timer;
+      btn.addEventListener('click', function () {
+        var hex = btn.dataset.copy;
+        copy(hex).then(function () {
+          btn.classList.add('is-copied');
+          live.textContent = 'Copied ' + hex;
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.classList.remove('is-copied'); }, 1400);
+        }).catch(function () { live.textContent = 'Could not copy. Select ' + hex + ' from the label instead.'; });
+      });
+    });
+
+    // Contents: mark the section on screen
+    var links = {};
+    document.querySelectorAll('.sys-toc a').forEach(function (a) { links[a.hash.slice(1)] = a; });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Object.keys(links).forEach(function (id) { links[id].removeAttribute('aria-current'); });
+          if (links[e.target.id]) links[e.target.id].setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    }
+
+    // Grid: report the live column count
+    var now = document.getElementById('sysGridNow');
+    var probe = document.querySelector('.sys-cols');
+    function report() {
+      if (!now || !probe) return;
+      var cols = getComputedStyle(document.documentElement).getPropertyValue('--grid-cols').trim();
+      now.innerHTML = 'This window: <b>' + cols + ' columns</b> across ' + Math.round(probe.clientWidth) + 'px';
+    }
+    var raf;
+    window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(report); });
+    report();
+
+    // Box anatomy: rest / hover
+    var anat = document.getElementById('sysAnat');
+    var val = document.querySelector('.sys-float-val');
+    document.querySelectorAll('.sys-state').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var hover = b.dataset.float === 'hover';
+        anat.classList.toggle('is-hover', hover);
+        val.textContent = hover ? '16px' : '8px';
+        document.querySelectorAll('.sys-state').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      });
+    });
+  })();
+</script>
+<script src="js/cursor.js"></script>
+<script src="js/site-nav.js?v=1" defer></script>
+</body>
+</html>

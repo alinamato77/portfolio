@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes Case Study | Alina Xie</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Notes: an AI notes app that helps people find handwritten notes and check one doubtful field before reuse. Research, design decisions and testing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styleguide.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/shared.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/noting.css?v=20261216">
+
+</head>
+<body class="hc-page">
+<a class="hc-skip-link" href="#overview">Skip to case study</a>
+<div class="cursor" id="cursor"></div>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <ul class="nav-links">
+    <li class="nav-group" data-nav-group="work">
+      <a href="index.html#work" class="nav-link">Work</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Work projects">
+          <li><a href="case-study-hydrated-cat.html" class="nav-sub-link">Hydrated Cat</a></li>
+          <li><a href="case-study-flux.html" class="nav-sub-link">FLUX</a></li>
+          <li><a href="case-study-izakaya.html" class="nav-sub-link">The Public Izakaya</a></li>
+          <li><a href="case-study-fungolf.html" class="nav-sub-link">FunGolf</a></li>
+          <li><a href="case-study-noting.html" class="nav-sub-link">Notes</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-group" data-nav-group="playground">
+      <a href="index.html#playground" class="nav-link">Playground</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Playground projects">
+          <li><a href="index.html#pg-motion" class="nav-sub-link">Motion Graphic</a></li>
+          <li><a href="index.html#pg-timeline" class="nav-sub-link">Mass Media Timeline</a></li>
+          <li><a href="index.html#pg-pawland" class="nav-sub-link">PawLand</a></li>
+          <li><a href="index.html#pg-museum" class="nav-sub-link">Asian Art Museum</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="index.html" class="nav-link nav-alina vt323-regular">Alina</a></li>
+    <li><a href="index.html#info" class="nav-link">Info</a></li>
+    <li><a href="index.html#contact" class="nav-link nav-hi">[say hi]</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<!-- HERO -->
+<header class="ds-hero" id="hero">
+  <div class="ds-hero-card">
+    <a href="index.html#work" class="back-link">← Back to Work</a>
+    <div class="clean-header-grid">
+      <div class="clean-header-text">
+        <p class="ds-eyebrow">Case study · Academic project</p>
+        <h1 class="proj-title">Not<em>es</em>.</h1>
+        <p class="clean-subtitle">An AI notes app that helps people find handwritten notes and check them before reuse.</p>
+        <div class="proj-tags">
+          <span class="tag">Product Design</span>
+          <span class="tag">AI Interaction</span>
+          <span class="tag">Usability Testing</span>
+          <span class="tag">Mobile App</span>
+        </div>
+      </div>
+      <div class="clean-header-mockups">
+        <img src="images/noting/noting-home.png" alt="Notes Home with Ask AI, search, categories and note cards" class="mockup mockup-back" />
+        <img src="images/noting/noting-check-quantity.png" alt="Check quantity screen showing the handwritten Tape cell above the choices 1 and 7" class="mockup mockup-front" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ds-meta">
+  <div class="ds-meta-grid">
+    <div class="clean-meta-item"><span class="meta-label">Role</span><span class="clean-meta-val">Solo Product Designer</span></div>
+    <div class="clean-meta-item"><span class="meta-label">Project Type</span><span class="clean-meta-val">Academic · IXD 750 · 2026</span></div>
+    <div class="clean-meta-item"><span class="meta-label">Deliverables</span><span class="clean-meta-val">Research, AI Behavior Spec, Hi-fi UI, Coded Prototype, Usability Test</span></div>
+    <div class="clean-meta-item"><span class="meta-label">Tools</span><span class="clean-meta-val">Figma, FigJam, Claude Code, ChatGPT</span></div>
+  </div>
+</div>
+
+<main id="case-study">
+<div class="hc-contents" role="navigation" aria-label="On this page">
+  <span>On this page</span>
+  <a href="#overview">Overview</a><a href="#pain-points">Research</a><a href="#solution">Solution</a><a href="#research">Decisions</a><a href="#prototype">Finals</a><a href="#outcomes">Outcomes</a>
+</div>
+
+<!-- OVERVIEW -->
+<section class="ds-section hc-overview" id="overview" aria-labelledby="overview-title">
+  <div class="hc-overview-heading">
+    <p class="ds-eyebrow">Overview</p>
+    <h2 class="ds-title" id="overview-title">Bring handwritten notes back, ready to trust.</h2>
+  </div>
+  <div class="hc-overview-copy">
+    <p>Notes turns photographed pages into editable notes. It keeps the original page one tap away and flags the one field the AI is unsure of. It is for people who still think on paper.</p>
+    <p>I worked alone. I did the research (two interviews and eight forum threads), wrote the AI behavior spec, designed 64 hi-fi screens, built a coded prototype and ran a self-run usability test.</p>
+  </div>
+</section>
+
+<!-- CHALLENGE -->
+<section class="ds-problem hc-product-problem" id="problem" aria-labelledby="problem-title">
+  <div class="ds-problem-inner">
+    <p class="ds-eyebrow">The challenge</p>
+    <h2 class="ds-problem-text" id="problem-title">Saving a page is easy. Using it again isn’t.</h2>
+    <div class="ds-problem-cols">
+      <div>
+        <h3>The barrier</h3>
+        <p>Photos of notes pile up with everything else, and turning them into text is a manual routine. Even when the AI reads the page, someone still has to check every line.</p>
+      </div>
+      <div>
+        <h3>The design goal</h3>
+        <p>Help people find the right note quickly and check only what is doubtful. The person, not the AI, decides what gets saved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH & PAIN POINTS -->
+<section class="ds-section hc-pain-points" id="pain-points" aria-labelledby="pain-points-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Research &amp; pain points</p>
+    <h2 class="ds-title" id="pain-points-title">Checking costs as much as typing.</h2>
+  </div>
+  <div class="hc-research-conclusion">
+    <h3 class="hc-proof-label">Conclusion</h3>
+    <p>I reviewed 8 public Reddit discussions and ran 2 short interviews (Ivy and Fang). The same routine came up in both: people photograph a page, ask a chat AI to convert it, then compare the result with the paper line by line. Ivy ended up retyping the data. Two interviews show the pattern exists; they cannot show how common it is.</p>
+  </div>
+  <details class="hc-research-details">
+    <summary>Research evidence</summary>
+    <div class="hc-research-evidence">
+      <div class="hc-survey-grid">
+        <div class="hc-paper-card hc-survey-stat"><strong>2<span>/2</span></strong><p>interviewees checked the AI output line by line<small>2 of 2 interviews</small></p></div>
+        <div class="hc-paper-card hc-survey-stat"><strong>8</strong><p>forum discussions about saving and reusing handwritten notes<small>Reddit, 2019–2026, purposive sample</small></p></div>
+      </div>
+      <div class="hc-proof-grid hc-pain-grid">
+        <article class="hc-paper-card hc-pain-card">
+          <p class="hc-proof-label">01 · Retrieval</p>
+          <h3>Saved, but lost in the camera roll.</h3>
+          <blockquote><p>“It’s flooded with pictures of my handwritten notes.”</p></blockquote>
+          <div class="hc-proof-source"><span>r/androidapps · 2019</span></div>
+        </article>
+        <article class="hc-paper-card hc-pain-card">
+          <p class="hc-proof-label">02 · Conversion</p>
+          <h3>Getting paper into AI is a chore.</h3>
+          <blockquote><p>“This 6 step process … I find quite tiresome.”</p></blockquote>
+          <div class="hc-proof-source"><span>r/NoteTaking · 2024</span></div>
+        </article>
+        <article class="hc-paper-card hc-pain-card">
+          <p class="hc-proof-label">03 · Trust</p>
+          <h3>The AI misreads the page.</h3>
+          <blockquote><p>“On handwritten delivery notes, 1 and 7 are often hard to tell apart.”</p></blockquote>
+          <div class="hc-proof-source"><span>Ivy · Interview excerpt, translated from Chinese</span></div>
+        </article>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- INSIGHTS -->
+<section class="ds-section hc-insights content-selection" data-layout="content-selection" data-variant="rows" id="insights" aria-labelledby="insights-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Insights</p>
+    <h2 class="ds-title" id="insights-title">What the research revealed.</h2>
+  </div>
+  <ol class="content-selection-rows">
+    <li class="content-selection-row" data-content-row>
+      <h3>Paper stays, by choice</h3>
+      <p>Fang writes more freely on paper; for Ivy the signed original is the record. The app should bring AI to the page instead of replacing it.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>Trust must be inspectable</h3>
+      <p>Both interviewees compared the AI output with the original. The original has to stay one tap away from any value.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>Team review is a hypothesis</h3>
+      <p>Fang struggled to read colleagues’ handwriting, so I designed a second-reader flow. No team review was observed, so demand for it is out of scope to claim.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- THE EXPERIENCE -->
+<section class="ds-section hc-solution" id="solution" aria-labelledby="solution-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">The experience</p>
+    <h2 class="ds-title" id="solution-title">Find. Check. Decide.</h2>
+  </div>
+  <ol class="hc-proof-grid hc-loop-grid">
+    <li class="hc-paper-card hc-loop-card"><span class="hc-loop-index">01 · Before</span><h3>Find</h3><p>Open the note from Home, Search or Ask AI, with Sources one tap away.</p></li>
+    <li class="hc-paper-card hc-loop-card"><span class="hc-loop-index">02 · During</span><h3>Check</h3><p>Compare one flagged field with a crop of the original page.</p></li>
+    <li class="hc-paper-card hc-loop-card"><span class="hc-loop-index">03 · After</span><h3>Decide</h3><p>Confirm it, keep it unresolved or ask a teammate, then copy it with its source.</p></li>
+  </ol>
+</section>
+
+<!-- SIGNATURE FEATURE -->
+<section class="ds-section hc-companion" id="companion" aria-labelledby="companion-title">
+  <div class="hc-companion-layout">
+    <div class="hc-companion-copy">
+      <p class="ds-eyebrow">The source view</p>
+      <h2 class="ds-title" id="companion-title">The original page is part of the answer.</h2>
+      <p>Every saved note keeps its scan above the editable text. When the AI is unsure, it flags one cell in its row and column and shows the crop above both readings.</p>
+      <p>The owner can ask a teammate about that one field. The teammate sees only the crop and suggests a value. The suggestion never changes the saved note until the owner accepts it.</p>
+      <div class="hc-companion-parts"><span>Sources</span><span>Flagged field</span><span>Owner decides</span></div>
+    </div>
+    <figure class="hc-companion-visual">
+      <img src="images/noting/noting-check-quantity.png" alt="Check quantity: the order row, the handwritten Tape cell, buttons 1 and 7, Confirm quantity, Keep unresolved and Ask a teammate" width="350" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- DESIGN DECISIONS -->
+<section class="ds-section hc-narrative content-selection" data-layout="content-selection" data-variant="rows" id="research" aria-labelledby="research-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Design decisions</p>
+    <h2 class="ds-title" id="research-title">Designing for doubt, not for accuracy.</h2>
+  </div>
+  <ol class="content-selection-rows">
+    <li class="content-selection-row" data-content-row>
+      <h3>Keep the source within reach</h3>
+      <p>I placed the original page above the note and a Sources button on every saved note. This lets people compare a value without leaving the note.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>Never let AI commit a value</h3>
+      <p>I wrote one rule into the spec and the coded prototype: AI can flag and suggest, but only the owner’s tap changes the note. This keeps a plausible wrong guess out of the record.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>Share one field, not the sheet</h3>
+      <p>I let the owner crop and preview exactly what a teammate will see. This gives a second reading without showing the rest of the order.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- FINALS -->
+<!-- TODO: record screen videos of the three flows (Review & Reuse, Check one field, Ask a teammate) and switch this section to the content-videos component. -->
+<section class="ds-section" id="prototype" aria-labelledby="finals-title">
+  <div class="ds-section-head">
+    <h2 class="ds-title" id="finals-title">Finals</h2>
+  </div>
+  <div class="nm-finals-grid">
+    <figure><img src="images/noting/noting-home.png" alt="Home with Ask AI, search, categories and note cards" loading="lazy"><figcaption><h3>Home</h3><p>One shared start for all three flows.</p></figcaption></figure>
+    <figure><img src="images/noting/noting-saved-note.png" alt="Saved reading-list note with one word to check and a Sources button" loading="lazy"><figcaption><h3>Saved note</h3><p>The scan above, the editable text below.</p></figcaption></figure>
+    <figure><img src="images/noting/noting-sources.png" alt="Sources view of page 1 with the matching region highlighted" loading="lazy"><figcaption><h3>Sources</h3><p>The original page, one tap from any note.</p></figcaption></figure>
+    <figure><img src="images/noting/noting-ask-teammate.png" alt="What Sam will see: a crop of the Tape cell, with a warning that part of Tape is still visible" loading="lazy"><figcaption><h3>Ask a teammate</h3><p>Preview exactly what the teammate will see.</p></figcaption></figure>
+    <figure><img src="images/noting/noting-compare.png" alt="Sam suggests 1: current 7, proposed 1, with Send back and Accept buttons" loading="lazy"><figcaption><h3>Compare</h3><p>A suggestion, not a change.</p></figcaption></figure>
+    <figure><img src="images/noting/noting-accept.png" alt="Order sheet after accepting: Tape changed to 1, with an Undo toast" loading="lazy"><figcaption><h3>Accept</h3><p>Only the owner’s tap saves it, with Undo.</p></figcaption></figure>
+  </div>
+</section>
+
+<!-- DESIGN OUTCOMES -->
+<section class="ds-section hc-design-outcomes content-selection" data-layout="content-selection" id="outcomes" aria-labelledby="outcomes-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Design outcomes</p>
+    <h2 class="ds-title" id="outcomes-title">A connected find-and-check experience.</h2>
+  </div>
+  <div class="hc-proof-grid hc-design-outcome-grid">
+    <article class="hc-paper-card hc-design-outcome">
+      <p class="hc-proof-label">The core task</p>
+      <h3>One field, not one page</h3>
+      <p>The flagged value, its row and the crop of the original sit together, so checking takes one look instead of a full re-read.</p>
+    </article>
+    <article class="hc-paper-card hc-design-outcome">
+      <p class="hc-proof-label">The interaction</p>
+      <h3>Suggestions, not changes</h3>
+      <p>AI readings and teammate replies stay proposals until the owner accepts them, and Undo is always available.</p>
+    </article>
+    <article class="hc-paper-card hc-design-outcome">
+      <p class="hc-proof-label">The system</p>
+      <h3>One Home, three flows</h3>
+      <p>Review &amp; Reuse, Quick Note and Collaborate &amp; Verify share one Home, one dock and one clay icon language.</p>
+    </article>
+  </div>
+  <div class="hc-testing-reflection">
+    <h3>What testing contributed</h3>
+    <p>One self-run session (P01) finished all four tasks, each in one to two minutes. It also showed that finding a saved note was the hard part, and that the doubt I designed for never surfaced: P01 checked the paper and ordered 7.</p>
+    <details class="hc-testing-details">
+      <summary>Prototype testing notes and limits</summary>
+      <div class="hc-testing-detail-copy">
+        <p>One participant, on a laptop, with no screen recording. P01 answered No to “I could find the note I saved” and Yes to understanding what the teammate could see and who decides. Asked what they trusted, P01 wrote they were not sure what they were supposed to trust. These are observations from one person, not success rates.</p>
+        <p>OCR, saving, sharing and the teammate’s reply are simulated in the prototype. Next, I will put AI on the way to finding a note, make the doubtful value a real decision, and retest the same tasks with at least three people.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="ds-section hc-reflection content-selection" data-layout="content-selection" data-variant="rows" id="reflection" aria-labelledby="reflection-title">
+  <div class="ds-section-head">
+    <p class="ds-eyebrow">Reflection</p>
+    <h2 class="ds-title" id="reflection-title">What I learned from designing Notes.</h2>
+  </div>
+  <ol class="content-selection-rows">
+    <li class="content-selection-row" data-content-row>
+      <h3>Design for the doubt</h3>
+      <p>The useful moment is not when the AI is right, but when a person cannot tell. My tester never felt that doubt, so next time I would test it with real handwriting before polishing screens.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>Direct AI, keep decisions</h3>
+      <p>I used Claude Code with Figma for screens and the coded prototype, and ChatGPT for visual assets. It was fast on repetitive work but sometimes described the screen wrongly, so I checked every claim against what was really there.</p>
+    </li>
+    <li class="content-selection-row" data-content-row>
+      <h3>One session cannot prove trust</h3>
+      <p>A single self-run session shows where to look, not whether the design works. I would move AI into the finding task and retest before claiming it saves time or prevents mistakes.</p>
+    </li>
+  </ol>
+</section>
+</main>
+
+<!-- PROJECT NAV -->
+<div class="project-nav ds-closing">
+  <a href="case-study-fungolf.html" class="proj-nav-link">
+    <span>← Previous</span>
+    <span class="nav-proj-title">FunGolf</span>
+  </a>
+  <a href="index.html#playground" class="proj-nav-link right">
+    <span>Next →</span>
+    <span class="nav-proj-title">Playground</span>
+  </a>
+</div>
+
+<footer>
+  <p>© 2026 Alina Xie</p>
+  <p>Product Designer in Bay Area</p>
+</footer>
+
+<script defer src="js/components.js?v=20261216"></script>
+<script src="js/case-study.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/site-nav.js?v=1" defer></script>
+</body>
+</html>

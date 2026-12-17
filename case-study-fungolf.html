@@ -4,123 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>FunGolf Case Study | Alina Xie</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="description" content="A voice-first golf companion for Ray-Ban Meta Display glasses and iPhone. The research, design decisions and prototype behind FunGolf.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styleguide.css?v=20261115b">
-  <link rel="stylesheet" href="css/site-nav.css?v=2">
-  <link rel="stylesheet" href="css/design-system.css?v=8">
-  <link rel="stylesheet" href="css/hydrated-cat-story.css?v=insights-reflection-1">
-<style id="white-page-background">:root{--bg:#ffffff}html,body{background:#ffffff!important}body::before,body::after{background-image:none!important}</style>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styleguide.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/shared.css?v=20261216">
+  <link rel="stylesheet" href="css/components/content-videos.css?v=20261216">
+  <link rel="stylesheet" href="css/components/device-swap.css?v=20261216">
+  <link rel="stylesheet" href="css/case-studies/fungolf.css?v=20261216">
 
-<style id="hc-content-selection-updates">
-/* Local overrides: only the requested original-page sections. */
-.hc-research-conclusion > p { color:var(--muted); font-size:16px; line-height:1.8; max-width:850px; margin-top:12px; }
-.hc-research-details { margin-top:24px; }
-.hc-research-details > summary { cursor:pointer; font-size:14px; font-weight:600; padding:14px 0; }
-.hc-research-details > summary:focus-visible { outline:3px solid var(--blue); outline-offset:5px; }
-.hc-research-evidence > .hc-proof-note:first-child { margin:0 0 24px; }
-.hc-page .hc-insights > .ds-section-head { max-width:none; }
-.hc-page .hc-insight-grid { grid-template-columns:1fr; grid-auto-rows:auto; }
-.hc-page .hc-insight-card { display:grid; grid-template-columns:38px minmax(210px,.8fr) minmax(0,1.2fr); gap:28px; align-items:start; }
-.hc-page .hc-loop-card:nth-child(1) { background:#FFF8D6; }
-.hc-page .hc-loop-card:nth-child(3) { background:#F4D565; }
-.hc-page .hc-companion-layout { align-items:start; }
-.hc-page .hc-companion-copy > p:not(.ds-eyebrow) { text-wrap:pretty; }
-.hc-page .hc-companion-visual { width:min(100%,340px); padding:24px; justify-self:end; align-self:start; box-sizing:border-box; }
-.hc-page .hc-companion-visual img { height:340px; max-width:100%; }
-@media(max-width:900px) {
- .hc-page .hc-insight-card { grid-template-columns:30px minmax(0,1fr); gap:12px 18px; }
- .hc-page .hc-insight-card > p { grid-column:2; }
- .hc-page .hc-companion-visual { justify-self:center; }
-}
-
-/* content-selection: reusable, twelve-column section with a full-width heading. */
-.hc-page .content-selection { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; }
-.hc-page .content-selection > * { grid-column:1 / -1; min-width:0; }
-.hc-page .content-selection > .ds-section-head { width:100%; max-width:none; }
-.hc-page .content-selection > .ds-section-head > .ds-title { max-width:none; text-wrap:pretty; }
-@media(min-width:1100px) {
- .hc-page .hc-reflection.content-selection > .ds-section-head > .ds-title { font-size:clamp(28px,3vw,40px); white-space:nowrap; }
-}
-/* Original video proportions with a white 0.5px inside outline. */
-.hc-page .hc-finals .hc-final-media { aspect-ratio:720 / 1538; border:0; box-shadow:none; overflow:visible; border-radius:0; }
-.hc-page .hc-finals [data-video="setup"] .hc-final-media,
-.hc-page .hc-finals [data-video="checkin"] .hc-final-media { aspect-ratio:832 / 1778; }
-.hc-page .hc-finals .hc-final-media::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; box-shadow:inset 0 0 0 0.5px #ffffff; }
-.hc-page .hc-finals video, .hc-page .hc-finals .hc-final-cover { border:0; box-shadow:none; }
-
-/* Shared row variant, based on Reflection. */
-.hc-page .content-selection-rows { list-style:none; margin:0; padding:0; counter-reset:content-row; border-top:1px solid var(--line); }
-.hc-page .content-selection-row { counter-increment:content-row; display:grid; grid-template-columns:38px minmax(210px,.8fr) minmax(0,1.2fr); gap:28px; align-items:start; padding:25px 0; border-bottom:1px solid var(--line); }
-.hc-page .content-selection-row::before { content:counter(content-row) '.'; color:var(--blue); font-family:var(--display); font-size:17px; line-height:1.5; }
-.hc-page .content-selection-row h3 { margin:0; font-family:var(--sans); font-size:20px; line-height:1.4; font-weight:700; }
-.hc-page .content-selection-row p { margin:0; color:var(--muted); font-size:16px; line-height:1.75; }
-.hc-page .content-selection[data-variant="rows"] > .ds-section-head > .ds-title { font-size:clamp(28px,3vw,40px); white-space:normal; }
-@media(max-width:900px) {
- .hc-page .content-selection-row { grid-template-columns:30px minmax(0,1fr); gap:12px 18px; }
- .hc-page .content-selection-row > p { grid-column:2; }
-}
-</style>
-<link rel="stylesheet" href="css/content-videos.css?v=3">
-<style id="fungolf-local">
-.fg-hero .ds-hero-card { background:#fff url("images/fungolf/fungolf-hero-glasses.jpg") right center / cover no-repeat; min-height:500px; box-shadow:none; }
-.fg-hero .ds-hero-card::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.9) 38%, rgba(255,255,255,0) 47%); pointer-events:none; }
-.fg-hero-img { display:none; }
-@media (max-width:1380px){
-  .fg-hero .ds-hero-card { background:#fff; min-height:0; }
-  .fg-hero .ds-hero-card::before { display:none; }
-  .fg-hero-img { display:block; width:100%; height:auto; margin-top:32px; }
-}
-.fg-hero .ds-hero-card > * { position:relative; z-index:1; }
-.fg-hero .back-link, .fg-hero .ds-eyebrow, .fg-hero .proj-title, .fg-hero .clean-subtitle, .fg-hero .fg-proto-link { color:#2e3033; }
-.fg-hero .clean-subtitle { opacity:.82; }
-.fg-hero .proj-tags .tag { background:rgba(46,48,51,.06); color:#2e3033; border-color:rgba(46,48,51,.2); }
-.fg-hero .clean-header-grid { grid-template-columns:minmax(0,1fr); }
-.fg-hero .clean-header-text { max-width:480px; }
-.fg-note { color:var(--muted); font-size:16px; line-height:1.75; margin:0; }
-.fg-before-after { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:28px 0 8px; }
-.fg-before-after figure { margin:0; }
-.fg-before-after img { display:block; width:100%; height:auto; border-radius:14px; }
-.fg-before-after figcaption { margin-top:10px; font-size:14px; color:var(--muted); }
-.fg-todo { color:#d4351c; background:#fff3f0; outline:1px dashed #d4351c; padding:0 4px; }
-.fg-proto-link { display:inline-flex; align-items:center; min-height:44px; margin-top:20px; font-weight:600; color:var(--ink); text-decoration:underline; text-underline-offset:5px; }
-.fg-proto-link:hover, .fg-finals-cta a:hover { color:var(--blue); }
-.hc-page .fg-hud .hc-companion-visual { width:min(100%,560px); padding:0; }
-.hc-page .fg-hud .hc-companion-visual img { width:100%; height:auto; border-radius:16px; }
-.fg-finals [data-component="content-videos"] { margin-bottom:56px; }
-.fg-finals-sub { font-size:20px; font-weight:600; margin:8px 0 20px; }
-.fg-glass-rows { display:grid; gap:40px; margin-bottom:16px; }
-.fg-glass-row { margin:0; }
-.fg-glass-row video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:16px; background:#16171a; }
-.fg-glass-row figcaption { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:24px; margin-top:16px; }
-.fg-glass-row figcaption h3 { margin:0; font-size:18px; }
-.fg-glass-row figcaption p { margin:0; opacity:.75; }
-.fg-finals .fg-note { margin:0 0 56px; }
-.fg-slide { margin:40px 0 0; }
-.fg-slide img, .fg-slide-pair img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid rgba(46,48,51,.12); }
-.fg-slide-pair { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:40px; }
-.hc-page .fg-hud .fg-swap-fig { width:min(100%,560px); padding:0; margin:0; }
-.fg-swap { position:relative; display:block; width:100%; height:460px; padding:0; border:0; background:none; cursor:pointer; }
-.fg-swap-img { position:absolute; inset:0; width:100%!important; height:100%!important; object-fit:contain; border-radius:0!important;
-  opacity:.3; transform:scale(.5); z-index:1; transition:transform .55s cubic-bezier(.3,.7,.2,1), opacity .55s ease; }
-.fg-swap-img.is-front { opacity:1; transform:none; z-index:2; }
-.fg-swap:focus-visible { outline:2px solid #2e3033; outline-offset:6px; border-radius:12px; }
-.fg-swap-hint { margin-top:12px; text-align:center; font-size:13px; opacity:.7; }
-@media (prefers-reduced-motion:reduce){ .fg-swap-img { transition:none; } }
-@media (max-width:900px){ .fg-glass-row figcaption { grid-template-columns:1fr; gap:6px; } .fg-slide-pair { grid-template-columns:1fr; } .fg-swap { height:360px; } }
-.fg-finals-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; align-items:end; }
-.fg-final { margin:0; }
-.fg-final--wide { grid-column:span 4; }
-.fg-final--tall { grid-column:span 4; justify-self:center; width:min(100%,300px); }
-.fg-final img { display:block; width:100%; height:auto; border-radius:16px; }
-.fg-final figcaption h3 { margin:14px 0 4px; font-size:18px; }
-.fg-final figcaption p { margin:0; color:var(--muted); font-size:15px; line-height:1.6; }
-.fg-finals-cta { margin-top:32px; font-weight:600; }
-.fg-finals-cta a { color:var(--ink); text-decoration:underline; text-underline-offset:5px; }
-@media(max-width:900px){ .fg-final--wide{grid-column:1/-1;} .fg-final--tall{grid-column:span 6;} .fg-before-after{grid-template-columns:1fr;} }
-</style>
 </head>
 <body class="hc-page">
 <div class="cursor" id="cursor"></div>
@@ -338,12 +231,9 @@
       <p>Every glasses task follows the same loop. A prompt appears, the golfer says the phrase and confirms, then the display clears and they get back to play.</p>
       <div class="hc-companion-parts"><span>Prompt</span><span>Say &amp; confirm</span><span>Display clears</span></div>
     </div>
-    <figure class="hc-companion-visual fg-swap-fig">
-      <button type="button" class="fg-swap" aria-label="Show the iPhone view" data-front="glasses">
-        <img class="fg-swap-img fg-swap-img--glasses is-front" src="images/fungolf/fungolf-proto-glasses.png" alt="Glasses view from the coded prototype: Hole 4 with a suggested 7-iron, average carry 158 yards" width="1800" height="848" loading="lazy">
-        <img class="fg-swap-img fg-swap-img--phone" src="images/fungolf/fungolf-proto-review.png" alt="iPhone review screen from the coded prototype: Torrey Pines South, Hole 1, with the Summary card" width="936" height="1968" loading="lazy">
-      </button>
-      <figcaption class="fg-swap-hint">Click to switch · <b data-label>Glasses</b> / <span>iPhone</span></figcaption>
+    <figure class="hc-companion-visual device-swap-fig" data-component="device-swap">
+      <img data-device="Glasses" src="images/fungolf/fungolf-proto-glasses.png" alt="Glasses view from the coded prototype: Hole 4 with a suggested 7-iron, average carry 158 yards" width="1800" height="848" loading="lazy">
+      <img data-device="iPhone" src="images/fungolf/fungolf-proto-review.png" alt="iPhone review screen from the coded prototype: Torrey Pines South, Hole 1, with the Summary card" width="936" height="1968" loading="lazy">
     </figure>
   </div>
 </section>
@@ -498,22 +388,8 @@
   <p>Product Designer in Bay Area</p>
 </footer>
 
-<script defer src="js/content-selection.js?v=shared-rows-1"></script>
+<script defer src="js/components.js?v=20261216"></script>
 <script src="js/case-study.js"></script>
-<script defer src="js/content-videos.js?v=1"></script>
-<script>
-document.querySelectorAll('.fg-swap').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var g = btn.querySelector('.fg-swap-img--glasses'), p = btn.querySelector('.fg-swap-img--phone');
-    var toPhone = btn.dataset.front === 'glasses';
-    g.classList.toggle('is-front', !toPhone); p.classList.toggle('is-front', toPhone);
-    btn.dataset.front = toPhone ? 'phone' : 'glasses';
-    btn.setAttribute('aria-label', toPhone ? 'Show the glasses view' : 'Show the iPhone view');
-    var hint = btn.parentNode.querySelector('.fg-swap-hint');
-    if (hint) hint.innerHTML = 'Click to switch · ' + (toPhone ? '<span>Glasses</span> / <b data-label>iPhone</b>' : '<b data-label>Glasses</b> / <span>iPhone</span>');
-  });
-});
-</script>
 <script src="js/cursor.js"></script>
 <script src="js/site-nav.js?v=1" defer></script>
 </body>

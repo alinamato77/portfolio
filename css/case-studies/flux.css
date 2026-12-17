@@ -1,0 +1,37 @@
+/* ============================================================
+   CASE STUDY: FLUX
+
+   ============================================================ */
+
+
+/* FLUX-only accent; the shared portfolio palette stays unchanged. */
+:root {
+  --flux-accent: #FFD700;
+  --blue: var(--flux-accent);
+  --blue-deep: var(--flux-accent);
+  --blue-light: var(--flux-accent);
+  --primary: var(--flux-accent);
+  --primary-ink: var(--ink);
+  --accent-pink-bg: #FFF8D6;
+  --accent-blue-bg: #FFF0A3;
+  --accent-pink-ink: var(--ink);
+  --accent-blue-ink: var(--ink);
+}
+.flux-page .ds-intro { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+.flux-page .ds-intro-copy { max-width: 80ch; }
+.flux-page .cursor:not([data-state="pointer"]) { background: var(--flux-accent); }
+.flux-page .cursor::after { color: var(--ink); }
+.flux-page .nav-links a::after { background: var(--flux-accent); }
+.flux-page .nav-links a:hover,
+.flux-page .nav-links a.active,
+.flux-page .back-link:hover,
+.flux-page .proj-nav-link:hover,
+.flux-page .proj-nav-link:hover .nav-proj-title { color: var(--ink); }
+.flux-page .back-link:hover,
+.flux-page .proj-nav-link:hover { text-decoration: underline; text-decoration-color: var(--flux-accent); text-underline-offset: 5px; }
+.flux-page .ds-bar:not(.ds-bar--ink) span { color: var(--ink); }
+.flux-page .ds-list-num,
+.flux-page .ds-clip.is-active .ds-clip-no { color: var(--ink); background: var(--flux-accent); padding: 2px 6px; width: fit-content; }
+.flux-page a:focus-visible,
+.flux-page [role="button"]:focus-visible { outline: 3px solid var(--flux-accent); outline-offset: 4px; }
+.flux-page .ds-hero--flux .clean-header-mockups .mockup { border: 0; border-radius: 0; box-shadow: none; clip-path: none; background: none; filter: drop-shadow(0 16px 24px rgba(0,0,0,.12)); }

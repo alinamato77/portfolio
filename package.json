@@ -1,0 +1,16 @@
+{
+  "name": "alina-portfolio",
+  "private": true,
+  "description": "Static portfolio site. React components in components/ are bundled into js/components.js.",
+  "scripts": {
+    "build": "esbuild components/index.jsx --bundle --minify --format=iife --target=es2019 --define:process.env.NODE_ENV=\\\"production\\\" --outfile=js/components.js",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

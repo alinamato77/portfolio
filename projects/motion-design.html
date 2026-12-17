@@ -4,20 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Motion Graphic Design | Alina Xie</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styleguide.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styleguide.css?v=20261216">
 </head>
 <body>
 <div class="cursor" id="cursor"></div>
 
-<nav>
-  <a href="../index.html" class="nav-logo">Alina Xie</a>
+<nav class="site-nav" aria-label="Main navigation">
   <ul class="nav-links">
-    <li><a href="../index.html#work">Work</a></li>
-    <li><a href="../index.html#about">Other</a></li>
-    <li><a href="../resume.html">Resume</a></li>
-    <li><a href="../index.html#contact">Contact</a></li>
+    <li class="nav-group" data-nav-group="work">
+      <a href="../index.html#work" class="nav-link">Work</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Work projects">
+          <li><a href="../case-study-hydrated-cat.html" class="nav-sub-link">Hydrated Cat</a></li>
+          <li><a href="../case-study-flux.html" class="nav-sub-link">FLUX</a></li>
+          <li><a href="../case-study-izakaya.html" class="nav-sub-link">The Public Izakaya</a></li>
+          <li><a href="../case-study-fungolf.html" class="nav-sub-link">FunGolf</a></li>
+          <li><a href="../case-study-noting.html" class="nav-sub-link">Notes</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="nav-group" data-nav-group="playground">
+      <a href="../index.html#playground" class="nav-link">Playground</a>
+      <div class="nav-sub-wrap">
+        <ul class="nav-sub" aria-label="Playground projects">
+          <li><a href="../index.html#pg-motion" class="nav-sub-link">Motion Graphic</a></li>
+          <li><a href="../index.html#pg-timeline" class="nav-sub-link">Mass Media Timeline</a></li>
+          <li><a href="../index.html#pg-pawland" class="nav-sub-link">PawLand</a></li>
+          <li><a href="../index.html#pg-museum" class="nav-sub-link">Asian Art Museum</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="../index.html" class="nav-link nav-alina vt323-regular">Alina</a></li>
+    <li><a href="../index.html#info" class="nav-link">Info</a></li>
+    <li><a href="../index.html#contact" class="nav-link nav-hi">[say hi]</a></li>
   </ul>
 </nav>
 
@@ -50,7 +72,7 @@
 
 <div class="presentation-section">
   <p class="section-label">Reel</p>
-  <video class="presentation-img" src="../images/flux-motion-reel.mp4" poster="../images/flux-motion-poster.jpg" controls playsinline aria-label="Motion graphic final project, made in Adobe After Effects"></video>
+  <video class="presentation-img" src="../videos/motion/flux-motion-reel.mp4" poster="../images/motion/flux-motion-poster.jpg" controls playsinline aria-label="Motion graphic final project, made in Adobe After Effects"></video>
 </div>
 
 <div class="project-nav">
@@ -61,11 +83,12 @@
 
 <footer>
   <p>© 2026 Alina Xie</p>
-  <p>UI/UX Designer, San Francisco</p>
+  <p>Product Designer in Bay Area</p>
 </footer>
 
 <script src="../js/motion-design.js"></script>
 <script src="../js/cursor.js"></script>
 <script src="../js/fit-headings.js"></script>
+<script src="../js/site-nav.js?v=1" defer></script>
 </body>
 </html>
